@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>日治時期臺灣儒教組織的社會位置與歷史意義──以臺北崇聖會的網絡分析為例</title>
+  <!-- Google Fonts: Noto Serif TC & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAF7F2',
+            paperDark: '#F0EBE1',
+            vermilion: '#9E2A2B',
+            vermilionDark: '#7A1F20',
+            ink: '#1E242B',
+            inkLight: '#4A5568',
+            celadon: '#2D6A4F',
+            celadonLight: '#40916C',
+            gold: '#C69214',
+            goldLight: '#E9C46A'
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'serif'],
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF7F2;
+      color: #1E242B;
+      font-family: 'Noto Sans TC', sans-serif;
+    }
+    .font-serif-tc {
+      font-family: 'Noto Serif TC', serif;
+    }
+    /* 宣紙微紋理效果 */
+    .paper-texture {
+      background-image: radial-gradient(#d6cfc2 0.6px, transparent 0.6px);
+      background-size: 20px 20px;
+    }
+    /* 自訂捲軸 */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F0EBE1;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C5BBAE;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #9E2A2B;
+    }
+    /* 互動註腳標籤 */
+    .fn-ref {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      line-height: 1;
+      padding: 1px 5px;
+      margin: 0 2px;
+      border-radius: 4px;
+      background-color: #EFE8DC;
+      color: #9E2A2B;
+      border: 1px solid #D9CEBE;
+      cursor: pointer;
+      vertical-align: super;
+      transition: all 0.15s ease;
+      font-weight: 500;
+    }
+    .fn-ref:hover {
+      background-color: #9E2A2B;
+      color: #FFFFFF;
+      border-color: #9E2A2B;
+    }
+    /* 網絡圖節點動畫 */
+    .network-node {
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .network-node:hover circle {
+      stroke: #9E2A2B;
+      stroke-width: 3px;
+    }
+    .network-node.active circle {
+      stroke: #9E2A2B;
+      stroke-width: 3.5px;
+      filter: drop-shadow(0 0 6px rgba(158, 42, 43, 0.45));
+    }
+    .tab-btn-active {
+      background-color: #9E2A2B;
+      color: #FFFFFF;
+      border-color: #9E2A2B;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-vermilion selection:text-white">
+
+  <!-- 頂部導覽列 -->
+  <header class="sticky top-0 z-40 bg-[#FAF7F2]/95 backdrop-blur-md border-b border-[#E2D9C8] shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-vermilion text-white flex items-center justify-center font-serif-tc font-bold text-lg shadow-sm">
+            崇
+          </div>
+          <div>
+            <span class="font-serif-tc font-bold text-ink text-sm sm:text-base block leading-tight">臺北崇聖會與日治臺灣儒教</span>
+            <span class="text-xs text-inkLight hidden sm:block">數位人文與社會網絡分析普及導讀</span>
+          </div>
+        </div>
+        <nav class="hidden md:flex items-center space-x-1 lg:space-x-2 text-sm font-medium">
+          <a href="#hero" class="px-3 py-2 rounded-lg text-ink hover:bg-paperDark hover:text-vermilion transition">論文導讀</a>
+          <a href="#history" class="px-3 py-2 rounded-lg text-ink hover:bg-paperDark hover:text-vermilion transition">歷史演進與名錄</a>
+          <a href="#sna-dashboard" class="px-3 py-2 rounded-lg text-ink hover:bg-paperDark hover:text-vermilion transition">網絡分析儀表板</a>
+          <a href="#encyclopedia" class="px-3 py-2 rounded-lg text-ink hover:bg-paperDark hover:text-vermilion transition">36社團百科</a>
+          <a href="#apparatus" class="px-3 py-2 rounded-lg bg-paperDark text-vermilion hover:bg-vermilion hover:text-white transition">完整註腳與書目</a>
+        </nav>
+        <!-- 手機版選單按鈕 -->
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-ink hover:bg-paperDark focus:outline-none" aria-label="開啟選單">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+      </div>
+    </div>
+    <!-- 手機版下拉選單 -->
+    <div id="mobile-menu" class="hidden md:hidden bg-paper border-b border-[#E2D9C8] px-4 pt-2 pb-4 space-y-1">
+      <a href="#hero" class="block px-3 py-2 rounded-lg text-ink hover:bg-paperDark">論文導讀</a>
+      <a href="#history" class="block px-3 py-2 rounded-lg text-ink hover:bg-paperDark">歷史演進與名錄</a>
+      <a href="#sna-dashboard" class="block px-3 py-2 rounded-lg text-ink hover:bg-paperDark">網絡分析儀表板</a>
+      <a href="#encyclopedia" class="block px-3 py-2 rounded-lg text-ink hover:bg-paperDark">36社團百科</a>
+      <a href="#apparatus" class="block px-3 py-2 rounded-lg text-vermilion font-medium bg-paperDark">完整註腳與書目</a>
+    </div>
+  </header>
+
+  <!-- 1. 英雄區塊 (Hero Section) 與論文導讀 -->
+  <section id="hero" class="relative overflow-hidden paper-texture border-b border-[#E2D9C8] py-12 sm:py-16 lg:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- 期刊認證徽章 -->
+      <div class="flex flex-wrap items-center gap-2 mb-6">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-vermilion/10 text-vermilion border border-vermilion/20">
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+          《華人宗教研究》Studies in Chinese Religions 審查通過刊載（ISSN: 2307-8456）
+        </span>
+        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-celadon/10 text-celadon border border-celadon/20">
+          國立政治大學華人宗教研究中心｜2024年6月19日證明
+        </span>
+      </div>
+
+      <!-- 主副標題與作者 -->
+      <div class="max-w-4xl">
+        <h1 class="font-serif-tc text-3xl sm:text-4xl lg:text-5xl font-black text-ink tracking-tight leading-snug mb-4">
+          日治時期臺灣儒教組織的社會位置與歷史意義
+        </h1>
+        <p class="font-serif-tc text-xl sm:text-2xl text-vermilion font-bold mb-6">
+          ──以臺北崇聖會的網絡分析為例
+        </p>
+        <div class="flex flex-wrap items-center gap-4 text-sm sm:text-base text-inkLight mb-8 pb-6 border-b border-[#E2D9C8]">
+          <div class="flex items-center gap-2">
+            <span class="font-bold text-ink">作者：李威寰 博士</span>
+          </div>
+          <span class="hidden sm:inline text-[#C5BBAE]">|</span>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-0.5 bg-white rounded-md border border-[#E2D9C8] text-xs">臺灣儒教</span>
+            <span class="px-2.5 py-0.5 bg-white rounded-md border border-[#E2D9C8] text-xs">臺北崇聖會</span>
+            <span class="px-2.5 py-0.5 bg-white rounded-md border border-[#E2D9C8] text-xs">數位人文</span>
+            <span class="px-2.5 py-0.5 bg-white rounded-md border border-[#E2D9C8] text-xs">社會網絡分析</span>
+            <span class="px-2.5 py-0.5 bg-white rounded-md border border-[#E2D9C8] text-xs">民間化</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 核心翻案觀點卡片 (Key Takeaway) -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-md border-l-8 border-vermilion mb-10">
+        <div class="flex items-start gap-4">
+          <div class="hidden sm:flex w-12 h-12 rounded-xl bg-vermilion/10 text-vermilion items-center justify-center shrink-0 mt-1">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+          </div>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-vermilion block mb-1">CORE INSIGHT｜論文核心新解</span>
+            <h2 class="font-serif-tc text-xl sm:text-2xl font-bold text-ink mb-3">
+              表面上是祭孔的儒教文化團體，實際上卻是大稻埕政商精英的社交樞紐與殖民協力網絡！
+            </h2>
+            <p class="text-inkLight leading-relaxed text-sm sm:text-base mb-4">
+              過往學界多從「民間化」與「古典漢詩文化保存」的角度理解日治時期的儒教結社<span class="fn-ref" data-fn="2">2</span><span class="fn-ref" data-fn="5">5</span>。然而，本研究透過關聯式資料庫與 Gephi 社會網絡分析（SNA），全面比對 1918 年成立的「臺北崇聖會」幹部所參與的 352 個社團後發現：崇聖會雖然以祭孔、重建臺北孔廟與善書宣講為號召<span class="fn-ref" data-fn="7">7</span><span class="fn-ref" data-fn="11">11</span>，但真正維繫該網絡運作的底層推手，其實是以<strong>大稻埕為核心的工商、金融與政治協力組織</strong>。在崇聖會的兩大支柱中，標榜「內臺融和」的<strong>大正協會</strong>，其網絡核心地位更遠高於純文藝性質的<strong>瀛社</strong>。
+            </p>
+            <button onclick="document.getElementById('abstract-modal').classList.remove('hidden')" class="inline-flex items-center gap-1.5 text-sm font-medium text-vermilion hover:text-vermilionDark underline underline-offset-4">
+              <span>閱讀論文完整學術摘要（中／英文）</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 關鍵數據快覽 (4張數據卡片) -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div class="bg-white/90 rounded-2xl p-5 border border-[#E2D9C8] shadow-sm hover:shadow-md transition">
+          <div class="text-xs font-medium text-inkLight mb-1">崇聖會核心執行層</div>
+          <div class="flex items-baseline gap-1.5">
+            <span class="font-serif-tc text-3xl sm:text-4xl font-black text-vermilion">26</span>
+            <span class="text-sm font-bold text-ink">位幹部</span>
+          </div>
+          <p class="text-xs text-inkLight mt-2">涵蓋會長（木村匡、辜顯榮）、副會長與負責實務的幹事（全會共71人含評議員）<span class="fn-ref" data-fn="34">34</span></p>
+        </div>
+        <div class="bg-white/90 rounded-2xl p-5 border border-[#E2D9C8] shadow-sm hover:shadow-md transition">
+          <div class="text-xs font-medium text-inkLight mb-1">1918–1945 跨界版圖</div>
+          <div class="flex items-baseline gap-1.5">
+            <span class="font-serif-tc text-3xl sm:text-4xl font-black text-celadon">352</span>
+            <span class="text-sm font-bold text-ink">個組織</span>
+          </div>
+          <p class="text-xs text-inkLight mt-2">橫跨工商、政治、宗教、風俗教化、文藝、金融、官廳等 23 種類別標籤</p>
+        </div>
+        <div class="bg-white/90 rounded-2xl p-5 border border-[#E2D9C8] shadow-sm hover:shadow-md transition">
+          <div class="text-xs font-medium text-inkLight mb-1">文獻與資料庫考證</div>
+          <div class="flex items-baseline gap-1.5">
+            <span class="font-serif-tc text-3xl sm:text-4xl font-black text-gold">650+</span>
+            <span class="text-sm font-bold text-ink">筆登錄</span>
+          </div>
+          <p class="text-xs text-inkLight mt-2">以《臺灣日日新報》（650筆）為核心，並參照總督府職員錄與地方志書</p>
+        </div>
+        <div class="bg-white/90 rounded-2xl p-5 border border-[#E2D9C8] shadow-sm hover:shadow-md transition">
+          <div class="text-xs font-medium text-inkLight mb-1">社團共同會員交織</div>
+          <div class="flex items-baseline gap-1.5">
+            <span class="font-serif-tc text-3xl sm:text-4xl font-black text-ink">12,543</span>
+            <span class="text-sm font-bold text-ink">條連結</span>
+          </div>
+          <p class="text-xs text-inkLight mt-2">透過 ForceAtlas2 力引導算法，精準測度組織間的成員親緣距離<span class="fn-ref" data-fn="76">76</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 模組一：歷史演進圖解懶人包（從帝制官學到殖民紳商） -->
+  <section id="history" class="py-14 sm:py-20 border-b border-[#E2D9C8]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-10">
+        <span class="text-xs font-bold tracking-widest text-celadon uppercase">PART I｜HISTORICAL EVOLUTION</span>
+        <h2 class="font-serif-tc text-2xl sm:text-3xl font-bold text-ink mt-1">
+          從「官方壟斷」到「紳商主導」：臺灣祭孔與儒教民間化的四個關鍵轉折
+        </h2>
+        <p class="text-inkLight mt-2 max-w-3xl text-sm sm:text-base">
+          明清時期「廟學相倚」，祭孔是國家正當性的排他性儀式<span class="fn-ref" data-fn="14">14</span><span class="fn-ref" data-fn="17">17</span>。日治時期科舉解紐後，祭孔轉由民間紳商與殖民體制共同推動。點擊下方四個歷史階段，探索具體變遷與史料原典。
+        </p>
+      </div>
+
+      <!-- 互動時間軸切換器 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-14">
+        <!-- 左側階段按鈕 -->
+        <div class="lg:col-span-4 flex flex-col gap-3" id="timeline-tabs">
+          <button data-stage="0" class="timeline-btn text-left p-4 rounded-xl border-2 border-vermilion bg-white shadow-sm transition">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-vermilion text-white">階段一｜明鄭至清領（–1895）</span>
+              <span class="text-xs text-vermilion font-medium">官學獨擅</span>
+            </div>
+            <h3 class="font-serif-tc font-bold text-lg text-ink">「廟學相倚」與排他性官祀</h3>
+            <p class="text-xs text-inkLight mt-1">無功名與清白身家者，僅能在宮牆外遙望</p>
+          </button>
+
+          <button data-stage="1" class="timeline-btn text-left p-4 rounded-xl border border-[#E2D9C8] bg-white/70 hover:bg-white transition">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-paperDark text-ink">階段二｜政權轉換（1896–1899）</span>
+              <span class="text-xs text-inkLight">安撫與開放</span>
+            </div>
+            <h3 class="font-serif-tc font-bold text-lg text-ink">龍山寺祭孔與臺南孔廟復祭</h3>
+            <p class="text-xs text-inkLight mt-1">「內地人提出」復祭，無功名吏員與商紳破例入場</p>
+          </button>
+
+          <button data-stage="2" class="timeline-btn text-left p-4 rounded-xl border border-[#E2D9C8] bg-white/70 hover:bg-white transition">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-paperDark text-ink">階段三｜結社制度化（1916–1918）</span>
+              <span class="text-xs text-inkLight">內臺融和</span>
+            </div>
+            <h3 class="font-serif-tc font-bold text-lg text-ink">臺北崇聖會成立與宣講報刊</h3>
+            <p class="text-xs text-inkLight mt-1">木村匡促成大正協會與瀛社合流，創立常設崇聖會</p>
+          </button>
+
+          <button data-stage="3" class="timeline-btn text-left p-4 rounded-xl border border-[#E2D9C8] bg-white/70 hover:bg-white transition">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-paperDark text-ink">階段四｜孔廟重建（1925–1939）</span>
+              <span class="text-xs text-inkLight">商業生活化</span>
+            </div>
+            <h3 class="font-serif-tc font-bold text-lg text-ink">辜顯榮主理建廟與大稻埕商販祭孔</h3>
+            <p class="text-xs text-inkLight mt-1">稻艋紳商出資建廟，布行設孔聖祭壇兼辦冬貨拍賣</p>
+          </button>
+        </div>
+
+        <!-- 右側詳細內容展示卡片 -->
+        <div class="lg:col-span-8 bg-white rounded-2xl p-6 sm:p-8 border border-[#E2D9C8] shadow-sm flex flex-col justify-between" id="timeline-content">
+          <!-- 由 JS 動態注入 -->
+        </div>
+      </div>
+
+      <!-- 互動幹部名錄檢索器 (表1 + 7位核心巨頭解析) -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 border border-[#E2D9C8] shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 pb-4 border-b border-[#E2D9C8]">
+          <div>
+            <span class="text-xs font-bold text-vermilion uppercase tracking-wider">TABLE 1 & CORE LEADERS｜1918年創立幹部名錄</span>
+            <h3 class="font-serif-tc text-xl sm:text-2xl font-bold text-ink mt-1">
+              臺北崇聖會 71 位幹部與「網絡核心 7 巨頭」圖譜
+            </h3>
+            <p class="text-xs sm:text-sm text-inkLight mt-1">
+              資料庫追蹤會長（含第二任會長辜顯榮）、副會長與幹事共 26 位實際執掌會務者<span class="fn-ref" data-fn="34">34</span><span class="fn-ref" data-fn="36">36</span>。點擊下方標有「★ 核心巨頭」的人物卡片，可檢視其生平與在 Gephi 網絡中的聚落位置。
+            </p>
+          </div>
+          <!-- 篩選與搜尋 -->
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="role-filter" class="px-3 py-2 rounded-lg border border-[#D9CEBE] bg-paper text-sm text-ink focus:outline-none focus:border-vermilion">
+              <option value="all">全部職位（71人）</option>
+              <option value="core">★ 網絡分析核心7巨頭</option>
+              <option value="會長">會長（木村匡）</option>
+              <option value="副會長">副會長（2人）</option>
+              <option value="幹事">幹事（23人，納入社網追蹤）</option>
+              <option value="評議員">評議員（45人）</option>
+            </select>
+            <input type="text" id="member-search" placeholder="搜尋人名（如：林熊徵、謝汝銓...）" class="px-3 py-2 rounded-lg border border-[#D9CEBE] bg-paper text-sm text-ink focus:outline-none focus:border-vermilion w-48 sm:w-56">
+          </div>
+        </div>
+
+        <!-- 7巨頭焦點解說盒 (預設顯示林熊徵與辜顯榮) -->
+        <div id="leader-bio-box" class="bg-paper rounded-xl p-4 sm:p-5 border border-[#E2D9C8] mb-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 text-xs font-bold rounded bg-gold text-white">網絡區域解析</span>
+              <h4 id="leader-bio-title" class="font-serif-tc font-bold text-lg text-ink">郭廷俊、辜顯榮、林熊徵：撐起崇聖會網絡的核心鐵三角</h4>
+            </div>
+            <span id="leader-bio-zone" class="text-xs font-medium text-celadon">Gephi 圖4位置：中央往右上方核心重疊區</span>
+          </div>
+          <p id="leader-bio-desc" class="text-sm text-inkLight leading-relaxed">
+            在 Gephi 整體網絡圖（圖4）中，不同顏色代表不同幹部參與的社團聚落：林熊徵（上方綠色區）、辜顯榮（上方偏右紫色區）、郭廷俊（右下方黃色區）三人的社會活動最親緣於崇聖會的核心位置。反觀創會會長木村匡（左上方粉紅色區），雖同在臺北市活動，其社團網絡卻離崇聖會甚遠，顯示他參與崇聖會是跨越了族群與政治距離的刻意之舉。
+          </p>
+        </div>
+
+        <!-- 名單網格 -->
+        <div id="members-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5 max-h-80 overflow-y-auto pr-1">
+          <!-- 由 JS 動態生成 -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 模組二：互動社會網絡儀表板 (Gephi 數據視覺化重現) -->
+  <section id="sna-dashboard" class="py-14 sm:py-20 bg-paperDark/40 border-b border-[#E2D9C8]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-8">
+        <span class="text-xs font-bold tracking-widest text-vermilion uppercase">PART II｜SOCIAL NETWORK ANALYSIS DASHBOARD</span>
+        <h2 class="font-serif-tc text-2xl sm:text-3xl font-bold text-ink mt-1">
+          社會網絡分析儀表板：揭開崇聖會的政商底層結構
+        </h2>
+        <p class="text-inkLight mt-2 max-w-3xl text-sm sm:text-base">
+          如果只看崇聖會與周邊社團的「一對多」直接連結（加權中心度），它看似親近文藝與政治團體；但若將 352 個組織彼此「多對多」的交叉關係納入計算（整體中心度與特徵向量中心度），大稻埕的金融與工商力量隨即浮現<span class="fn-ref" data-fn="76">76</span><span class="fn-ref" data-fn="85">85</span>。請切換下方三個分析視角進行互動探索：
+        </p>
+      </div>
+
+      <!-- 視角切換 Tabs -->
+      <div class="flex flex-wrap gap-2 mb-6" role="tablist">
+        <button data-tab="tab-attr" class="sna-tab-btn tab-btn-active px-4 py-2.5 rounded-xl border border-[#D9CEBE] font-medium text-sm transition shadow-sm">
+          視角 1：組織屬性分布對比（表3 vs. 表4）
+        </button>
+        <button data-tab="tab-net" class="sna-tab-btn bg-white text-ink hover:bg-paper px-4 py-2.5 rounded-xl border border-[#D9CEBE] font-medium text-sm transition shadow-sm">
+          視角 2：互動式組織網絡圖（圖3 & 圖6）
+        </button>
+        <button data-tab="tab-pillar" class="sna-tab-btn bg-white text-ink hover:bg-paper px-4 py-2.5 rounded-xl border border-[#D9CEBE] font-medium text-sm transition shadow-sm">
+          視角 3：兩大支柱對決（大正協會 vs. 瀛社）
+        </button>
+      </div>
+
+      <!-- TAB 1: 組織屬性分布對比 -->
+      <div id="tab-attr" class="sna-tab-panel bg-white rounded-2xl p-6 sm:p-8 border border-[#E2D9C8] shadow-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-8">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <h3 class="font-serif-tc text-xl font-bold text-ink">三種網絡層級的組織類型比例對照（%）</h3>
+              <div class="flex flex-wrap items-center gap-3 text-xs">
+                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#8D99AE] inline-block"></span>全網絡基準（352組織）</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-celadon inline-block"></span>周邊前5%（18組織，表3）</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-vermilion inline-block"></span>大稻埕集團前10%（33組織，表4）</span>
+              </div>
+            </div>
+            <!-- 互動橫向長條圖容器 -->
+            <div id="attr-chart-container" class="space-y-4 mt-4">
+              <!-- 由 JS 動態繪製 -->
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 space-y-4">
+            <div class="bg-paper rounded-xl p-5 border border-[#E2D9C8]">
+              <h4 class="font-serif-tc font-bold text-base text-vermilion mb-2">數據背後的歷史密碼</h4>
+              <ul class="space-y-3 text-sm text-inkLight leading-relaxed">
+                <li class="flex items-start gap-2">
+                  <span class="font-bold text-ink shrink-0">1. 政治與官廳始終最高：</span>
+                  <span>無論在「崇聖會周邊組織」（政治23%+官廳14%=37%）或「大稻埕集團」（政治21%+官廳9%=30%），親官方政治組織皆佔約三成，遠高於全網絡基準。</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="font-bold text-celadon shrink-0">2. 文藝類的戲劇性落差：</span>
+                  <span>文藝組織在崇聖會直接周邊高達 <strong>14%</strong>（如瀛社、有志吟會、食飯吟會），但到了維繫整體網絡的大稻埕集團中卻驟降至 <strong>2%</strong>（僅剩瀛社），減少超過一成！</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="font-bold text-gold shrink-0">3. 工商與金融才是底層引擎：</span>
+                  <span>大稻埕集團中的<strong>工商（14%）</strong>與<strong>金融（12%）</strong>比例顯著回升。崇聖會對外呈現文化象徵功能，實際運作卻高度依賴大稻埕工商資本的支撐。</span>
+                </li>
+              </ul>
+            </div>
+            <div class="bg-celadon/10 rounded-xl p-4 border border-celadon/20 text-xs text-ink leading-relaxed">
+              <strong>方法論小辭典：</strong><br>
+              • <strong>加權中心度（Weighted Degree）</strong>：衡量與崇聖會「直接」共享幹部的強度（圖3，前5%共18組織）。<br>
+              • <strong>整體中心度（Global Centrality）</strong>：衡量組織在整個 352 節點網絡中與其他組織相連的最短路徑總和，代表「間接串聯與潛在影響力」（圖6，前10%共33組織）。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: 互動式組織網絡圖 (SVG) -->
+      <div id="tab-net" class="sna-tab-panel hidden bg-white rounded-2xl p-6 sm:p-8 border border-[#E2D9C8] shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5 pb-4 border-b border-[#E2D9C8]">
+          <div>
+            <h3 class="font-serif-tc text-xl font-bold text-ink">互動式社會網絡圖譜：點擊節點探索組織背景</h3>
+            <p class="text-xs sm:text-sm text-inkLight mt-1">節點大小代表中心度高低，顏色代表主要屬性。可切換「圖3：直接周邊網絡」或「圖6：大稻埕核心集團」。</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="net-mode-fig6" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-vermilion text-white transition">圖6：整體中心度前10%（大稻埕集團 33組織）</button>
+            <button id="net-mode-fig3" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-paper text-ink border border-[#D9CEBE] hover:bg-paperDark transition">圖3：加權中心度前5%（直接周邊 18組織）</button>
+          </div>
+        </div>
+
+        <!-- 屬性篩選按鈕列 -->
+        <div class="flex flex-wrap items-center gap-2 mb-4 text-xs">
+          <span class="font-bold text-ink mr-1">屬性高亮篩選：</span>
+          <button data-cat="all" class="net-cat-btn px-2.5 py-1 rounded-full bg-ink text-white font-medium">全部顯示</button>
+          <button data-cat="政治" class="net-cat-btn px-2.5 py-1 rounded-full bg-[#9E2A2B]/15 text-[#9E2A2B] font-medium border border-[#9E2A2B]/30">● 政治／官廳</button>
+          <button data-cat="工商" class="net-cat-btn px-2.5 py-1 rounded-full bg-[#C69214]/15 text-[#9A6F08] font-medium border border-[#C69214]/30">● 工商／金融</button>
+          <button data-cat="文藝" class="net-cat-btn px-2.5 py-1 rounded-full bg-[#2D6A4F]/15 text-[#2D6A4F] font-medium border border-[#2D6A4F]/30">● 文藝／宗教</button>
+          <button data-cat="教化" class="net-cat-btn px-2.5 py-1 rounded-full bg-[#3B82F6]/15 text-[#1D4ED8] font-medium border border-[#3B82F6]/30">● 風俗教化／教育公益</button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- SVG 網絡畫布 -->
+          <div class="lg:col-span-8 bg-[#FAF7F2] rounded-xl border border-[#E2D9C8] relative overflow-hidden flex items-center justify-center min-h-[460px]">
+            <svg id="sna-svg" viewBox="0 0 800 560" class="w-full h-auto max-h-[540px] select-none"></svg>
+            <div class="absolute bottom-3 left-3 bg-white/90 backdrop-blur px-3 py-1.5 rounded-lg border border-[#E2D9C8] text-[11px] text-inkLight">
+              提示：點擊任一圓形節點，右側將顯示該組織詳細史料背景
+            </div>
+          </div>
+
+          <!-- 右側組織檢視面板 -->
+          <div class="lg:col-span-4 bg-paper rounded-xl p-5 border border-[#E2D9C8] flex flex-col justify-between" id="node-detail-panel">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span id="nd-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-vermilion text-white">核心研究軸心</span>
+                <span id="nd-loc" class="text-xs font-medium text-inkLight">根據地：大龍峒／大稻埕</span>
+              </div>
+              <h4 id="nd-title" class="font-serif-tc text-2xl font-bold text-ink mb-2">臺北崇聖會</h4>
+              <div id="nd-tags" class="flex flex-wrap gap-1.5 mb-4">
+                <span class="px-2 py-0.5 bg-white rounded border border-[#D9CEBE] text-xs">儒教組織</span>
+                <span class="px-2 py-0.5 bg-white rounded border border-[#D9CEBE] text-xs">1918年創立</span>
+              </div>
+              <p id="nd-desc" class="text-sm text-ink leading-relaxed mb-4">
+                成立於大正七年（1918）12月21日，前身為大正協會與瀛社合辦的臨時「祀孔典禮會」。首任會長為日人木村匡，第二任會長為辜顯榮。宗旨為「施行釋典、經營文廟」，1925年設立聖廟建設籌備處重建臺北孔廟，並組織孔道宣講團與發行《崇聖道德報》等善書雜誌。
+              </p>
+            </div>
+            <div class="pt-4 border-t border-[#E2D9C8]">
+              <div class="text-xs font-bold text-inkLight mb-1">網絡指標觀察：</div>
+              <p id="nd-metric" class="text-xs text-ink bg-white p-3 rounded-lg border border-[#E2D9C8]">
+                在 352 個組織網絡中位於核心樞紐，與周邊 18 個高加權中心度組織及大稻埕 33 個核心政商組織緊密交織。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: 兩大支柱對決（大正協會 vs. 瀛社） -->
+      <div id="tab-pillar" class="sna-tab-panel hidden bg-white rounded-2xl p-6 sm:p-8 border border-[#E2D9C8] shadow-sm">
+        <div class="mb-6">
+          <h3 class="font-serif-tc text-xl sm:text-2xl font-bold text-ink">
+            兩大支柱誰更能代表崇聖會？「大正協會」與「瀛社」的網絡數據對決
+          </h3>
+          <p class="text-sm text-inkLight mt-1">
+            從文獻上看，大正協會與瀛社共同發起了崇聖會<span class="fn-ref" data-fn="43">43</span><span class="fn-ref" data-fn="45">45</span>。但透過 Gephi 的兩項核心指標比較，兩者在整個社會網絡中的結構位置卻有顯著落差：
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+          <!-- 大正協會卡片 -->
+          <div class="rounded-2xl p-6 bg-vermilion/5 border-2 border-vermilion relative">
+            <span class="absolute top-4 right-4 px-2.5 py-1 rounded-full text-xs font-bold bg-vermilion text-white">核心結構代表</span>
+            <div class="text-xs font-bold text-vermilion mb-1">1912年創立｜根據地：大稻埕</div>
+            <h4 class="font-serif-tc text-2xl font-bold text-ink mb-3">大正協會</h4>
+            <p class="text-sm text-inkLight mb-5 leading-relaxed">
+              由木村匡任首任會長，宗旨為「促進同化並謀求內臺人之融和」<span class="fn-ref" data-fn="40">40</span>。吸納兼具漢學與日語素養的臺籍紳士，以及辜顯榮、林熊徵、顏雲年、李延禧等大稻埕與北臺實業界巨頭。
+            </p>
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between text-sm font-bold mb-1">
+                  <span>整體中心度（Global Centrality）</span>
+                  <span class="text-vermilion">第 5 名（0.75）</span>
+                </div>
+                <div class="w-full bg-white rounded-full h-3 border border-[#E2D9C8]">
+                  <div class="bg-vermilion h-full rounded-full" style="width: 75%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-sm font-bold mb-1">
+                  <span>特徵向量中心度（Eigenvector Centrality）</span>
+                  <span class="text-vermilion">第 6 名（0.88）</span>
+                </div>
+                <div class="w-full bg-white rounded-full h-3 border border-[#E2D9C8]">
+                  <div class="bg-vermilion h-full rounded-full" style="width: 88%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 瀛社卡片 -->
+          <div class="rounded-2xl p-6 bg-celadon/5 border border-celadon/40 relative">
+            <span class="absolute top-4 right-4 px-2.5 py-1 rounded-full text-xs font-bold bg-celadon text-white">文藝象徵支柱</span>
+            <div class="text-xs font-bold text-celadon mb-1">1909年創立｜根據地：艋舺／臺北</div>
+            <h4 class="font-serif-tc text-2xl font-bold text-ink mb-3">瀛社</h4>
+            <p class="text-sm text-inkLight mb-5 leading-relaxed">
+              臺北聲勢最大的古典漢詩社，社員囊括謝汝銓、林馨蘭、魏清德等多位《臺灣日日新報》臺籍記者，透過聯吟會與報刊宣傳凝聚文人網絡，與官方關係和諧。
+            </p>
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between text-sm font-bold mb-1">
+                  <span>整體中心度（Global Centrality）</span>
+                  <span class="text-celadon">第 16 名（0.67）</span>
+                </div>
+                <div class="w-full bg-white rounded-full h-3 border border-[#E2D9C8]">
+                  <div class="bg-celadon h-full rounded-full" style="width: 67%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-sm font-bold mb-1">
+                  <span>特徵向量中心度（Eigenvector Centrality）</span>
+                  <span class="text-celadon">第 46 名（0.61）</span>
+                </div>
+                <div class="w-full bg-white rounded-full h-3 border border-[#E2D9C8]">
+                  <div class="bg-celadon h-full rounded-full" style="width: 61%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 深度解讀框 -->
+        <div class="bg-paper rounded-xl p-5 border border-[#E2D9C8]">
+          <h4 class="font-serif-tc font-bold text-lg text-ink mb-2">為什麼「特徵向量中心度」出現第 6 名 vs. 第 46 名的巨大鴻溝？</h4>
+          <p class="text-sm text-inkLight leading-relaxed">
+            <strong>特徵向量中心度（Eigenvector Centrality）</strong>衡量的不只是連結數量，而是「你連結到的朋友是否也是網絡中的大人物」<span class="fn-ref" data-fn="85">85</span>。在 Gephi 網絡圖（圖6）中，大正協會正好落在大稻埕政商節點最密集的正中央；而瀛社雖然活躍，但瀛社內部的核心巨紳（如林熊徵、吳昌才、許梓桑）並未加入有志吟會、食飯吟會等次級詩社<span class="fn-ref" data-fn="86">86</span>，使得文藝團體在整個權力與資本網絡中相對邊緣。這證明了：<strong>崇聖會透過大正協會與大稻埕政商集團的連結，遠比透過傳統文人詩社更具結構代表性。</strong>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 模組三：36個關鍵社團組織小百科（附錄互動資料庫） -->
+  <section id="encyclopedia" class="py-14 sm:py-20 border-b border-[#E2D9C8]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold tracking-widest text-gold uppercase">PART III｜HISTORICAL ENCYCLOPEDIA</span>
+          <h2 class="font-serif-tc text-2xl sm:text-3xl font-bold text-ink mt-1">
+            臺北崇聖會網絡「36 個關鍵社團組織」小百科
+          </h2>
+          <p class="text-inkLight mt-2 max-w-2xl text-sm sm:text-base">
+            完整收錄論文附錄考證的 36 個重要社團、銀行、會社與官廳組織（涵蓋前 5% 周邊組織與前 10% 大稻埕集團全部節點）。可依歷史根據地或關鍵字即時檢索。
+          </p>
+        </div>
+
+        <!-- 篩選控制列 -->
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="loc-filter" class="px-3 py-2 rounded-lg border border-[#D9CEBE] bg-white text-sm text-ink focus:outline-none focus:border-vermilion">
+            <option value="all">全部根據地（36組織）</option>
+            <option value="大稻埕">大稻埕（14組織）</option>
+            <option value="臺北城內">臺北城內（6組織）</option>
+            <option value="三板橋">三板橋（6組織）</option>
+            <option value="艋舺">艋舺（2組織）</option>
+            <option value="其他">大龍峒／龍匣口／中壢／臺中／無特定</option>
+          </select>
+          <input type="text" id="org-search" placeholder="搜尋組織名稱或背景（如：銀行、飛行、同風會...）" class="px-3 py-2 rounded-lg border border-[#D9CEBE] bg-white text-sm text-ink focus:outline-none focus:border-vermilion w-60 sm:w-64">
+        </div>
+      </div>
+
+      <!-- 組織卡片網格 -->
+      <div id="org-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- 由 JS 動態生成 36 張卡片 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 模組四：完整學術註腳（註1至註121）與引用書目 -->
+  <section id="apparatus" class="py-14 sm:py-20 bg-paperDark/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-8">
+        <span class="text-xs font-bold tracking-widest text-inkLight uppercase">PART IV｜ACADEMIC APPARATUS</span>
+        <h2 class="font-serif-tc text-2xl sm:text-3xl font-bold text-ink mt-1">
+          完整學術註腳（註 1–121）與引用書目
+        </h2>
+        <p class="text-inkLight mt-2 text-sm sm:text-base">
+          為兼顧普及閱讀與學術嚴謹性，本區完整保留正式期刊論文之所有註釋（共 121 條）與完整引用書目，供讀者與研究者查考。
+        </p>
+      </div>
+
+      <!-- 分頁切換 -->
+      <div class="flex flex-wrap gap-2 mb-6">
+        <button data-apptab="app-footnotes" class="app-tab-btn tab-btn-active px-4 py-2 rounded-xl border border-[#D9CEBE] text-sm font-medium transition">
+          完整註腳一覽（第 1–121 條）
+        </button>
+        <button data-apptab="app-bib" class="app-tab-btn bg-white text-ink hover:bg-paper px-4 py-2 rounded-xl border border-[#D9CEBE] text-sm font-medium transition">
+          完整引用書目（史料、專書、論文）
+        </button>
+        <button data-apptab="app-abstract" class="app-tab-btn bg-white text-ink hover:bg-paper px-4 py-2 rounded-xl border border-[#D9CEBE] text-sm font-medium transition">
+          中英文摘要（Abstract）
+        </button>
+      </div>
+
+      <!-- Tab A: 完整註腳 (1-121) -->
+      <div id="app-footnotes" class="app-tab-panel bg-white rounded-2xl p-6 sm:p-8 border border-[#E2D9C8] shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-4 border-b border-[#E2D9C8]">
+          <span class="text-sm font-bold text-ink">共收錄 121 條完整論文註腳</span>
+          <input type="text" id="fn-search" placeholder="搜尋註腳編號或關鍵字（如：木村匡、85、臺灣日日新報...）" class="px-3 py-1.5 rounded-lg border border-[#D9CEBE] bg-paper text-sm w-full sm:w-72 focus:outline-none focus:border-vermilion">
+        </div>
+        <div id="footnotes-list" class="space-y-2.5 max-h-[560px] overflow-y-auto pr-2 text-xs sm:text-sm leading-relaxed text-inkLight">
+          <!-- 由 JS 動態注入全部 121 條註腳 -->
+        </div>
+      </div>
+
+      <!-- Tab B: 引用書目 -->
+      <div id="app-bib" class="app-tab-panel hidden bg-white rounded-2xl p-6 sm:p-8 border border-[#E2D9C8] shadow-sm">
+        <div id="bib-content" class="space-y-6 text-xs sm:text-sm leading-relaxed text-inkLight max-h-[560px] overflow-y-auto pr-2">
+          <!-- 由 JS 動態注入完整引用書目 -->
+        </div>
+      </div>
+
+      <!-- Tab C: 中英文摘要 -->
+      <div id="app-abstract" class="app-tab-panel hidden bg-white rounded-2xl p-6 sm:p-8 border border-[#E2D9C8] shadow-sm space-y-6">
+        <div>
+          <h3 class="font-serif-tc text-xl font-bold text-ink mb-3">中文摘要</h3>
+          <p class="text-sm sm:text-base text-inkLight leading-relaxed">
+            本文以學界對臺灣儒教「民間化」歷程的認識為起點，深入詮釋此議題複雜的歷史意義；以臺北崇聖會為軸心，先根據文獻材料，指出該會活動在臺灣祭孔典禮流變中的歷史意義；再說明該會與臺島漢詩、宣講傳統，乃至紳商階級的密切關係。接著，本文特別透過關聯式資料庫與社會網絡分析軟體，把該會幹部所參與的各種社會組織都納入參照，不只比較崇聖會與各組織的關係，也比較此網絡中其他數百個組織之間的關係；從組織之間共同吸納崇聖會幹部為成員的程度，來觀察這個社會網絡的特色。本文著重指出，在那些與崇聖會擁有共同會員程度較高的組織中，臺北崇聖會的社會位置，確實相當接近具有高度象徵性功能的文藝或文化保守團體；不過，官廳類或政治類組織的重要性，甚至比文藝類、文化類組織更高。另外，從整個網絡的角度來說，那些以大稻埕為中心、直接影響社會經濟或民眾生活的工商類、金融類、風俗教化類組織，才是真正維持崇聖會社會網絡運作的推動者；而且，在這個脈絡之下，若將以往被認為是崇聖會兩大支柱的瀛社與大正協會兩相比較，就能發現大正協會的社會屬性顯然與崇聖會更親近。於是本文的貢獻在於，以社會網絡與數據分析為基礎，指出崇聖會雖然表現為一個儒教團體的姿態，實際上它在當時政治甚至經濟領域的社會功能，可能較宗教或文化領域更為重要。
+          </p>
+          <p class="text-xs sm:text-sm font-bold text-vermilion mt-3">
+            關鍵字：臺灣儒教、臺北崇聖會、數位人文、社會網絡分析、民間化
+          </p>
+        </div>
+        <hr class="border-[#E2D9C8]">
+        <div>
+          <h3 class="font-serif-tc text-xl font-bold text-ink mb-1">
+            The Social Position and Historic Significance of Confucian Organizations in Taiwan during the Japanese Rule Period: Taking the Social Network Analysis of Taipei Chong-sheng Society for Example
+          </h3>
+          <h4 class="text-sm font-bold text-inkLight mb-3">Abstract</h4>
+          <p class="text-sm text-inkLight leading-relaxed">
+            This article starts with the understanding of the academic community about the "popularization" process of Confucianism in Taiwan, delving into the complex historic significance of the so-called "popularization" issue. It takes the Taipei Chong-sheng Society established in 1918 as the core, starts with pointing out the historic significance of the "popularization" of its activities in the evolution of Confucian rituals in Taiwan based on documentary materials, then explains the close relationship between the society and the classical Han poetry tradition, preaching tradition, and even the gentry-merchant class. Subsequently, this article utilizes relational databases and social network analysis software to include various social organizations in which the society's committee members participate for comparison. It not only compares the relationship between the Chong-sheng Society and various organizations but also compares the relationships among hundreds of other organizations in this network. In other words, it observes the characteristics of this social network by examining the degree to which organizations collectively recruit committee members from the Chong-sheng Society as members. It emphasizes that among the organizations with a higher degree of shared membership with the Chong-sheng Society, the social position of the Chong-sheng Society is indeed quite close to that of literary or cultural conservative groups. However, the importance of official or political organizations is even higher than that. Moreover, from the perspective of the entire network, organizations around Dadaocheng that directly influence the social economy or people's lives, such as industrial and commercial, financial, and moral education organizations, are the real driving forces maintaining the Chong-sheng Society's social network. Furthermore, in this context, by comparing the Ying Poetry Society and the Taisho Association, which were previously considered the two pillars of the Chong-sheng Society, it becomes apparent that the social attributes of the Taisho Association are more closely aligned with those of the Chong-sheng Society. Thus, the contribution of this article lies in using social network analysis to highlight that although the Chong-sheng Society presents itself as a Confucian organization, its social functions in the political and even economic fields at the time were more significant than in the religious or cultural fields.
+          </p>
+          <p class="text-xs sm:text-sm font-bold text-celadon mt-3">
+            Key Words: Taiwanese Confucianism, Taipei Chong-sheng Society, Digital Humanities, Social Networks Analysis, Popularization
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 頁尾 -->
+  <footer class="bg-ink text-[#D6CFC2] py-10 text-xs sm:text-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <p class="font-serif-tc font-bold text-white text-base">日治時期臺灣儒教組織的社會位置與歷史意義──以臺北崇聖會的網絡分析為例</p>
+        <p class="mt-1 text-[#A0988A]">原載於《華人宗教研究》Studies in Chinese Religions（國立政治大學華人宗教研究中心出版，ISSN: 2307-8456）｜作者：李威寰 博士</p>
+      </div>
+      <div class="text-right">
+        <a href="#hero" class="px-4 py-2 rounded-lg bg-white/10 hover:bg-vermilion text-white transition inline-block">回到頂部 ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 浮動註腳氣泡視窗 (Footnote Popover Modal) -->
+  <div id="fn-popover" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-[#E2D9C8] relative">
+      <div class="flex items-center justify-between mb-3 pb-2 border-b border-[#E2D9C8]">
+        <span id="fn-pop-title" class="font-serif-tc font-bold text-vermilion text-lg">註腳 #1</span>
+        <button id="fn-pop-close" class="text-inkLight hover:text-ink p-1 rounded-lg">✕</button>
+      </div>
+      <p id="fn-pop-body" class="text-sm text-ink leading-relaxed mb-5"></p>
+      <div class="flex justify-end gap-2">
+        <button id="fn-jump-btn" class="px-3.5 py-1.5 rounded-lg bg-paperDark hover:bg-vermilion hover:text-white text-xs font-medium text-ink transition">
+          跳轉至完整註腳區 ↓
+        </button>
+        <button id="fn-pop-ok" class="px-4 py-1.5 rounded-lg bg-vermilion text-white text-xs font-medium">
+          關閉
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 摘要視窗 (Abstract Modal) -->
+  <div id="abstract-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-[#E2D9C8] max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4 pb-3 border-b border-[#E2D9C8]">
+        <h3 class="font-serif-tc font-bold text-xl text-ink">論文正式摘要（中／英對照）</h3>
+        <button onclick="document.getElementById('abstract-modal').classList.add('hidden')" class="text-inkLight hover:text-ink text-lg font-bold px-2">✕</button>
+      </div>
+      <p class="text-sm text-ink leading-relaxed mb-4">
+        本文以學界對臺灣儒教「民間化」歷程的認識為起點，深入詮釋此議題複雜的歷史意義；以臺北崇聖會為軸心，先根據文獻材料，指出該會活動在臺灣祭孔典禮流變中的歷史意義；再說明該會與臺島漢詩、宣講傳統，乃至紳商階級的密切關係。接著，本文特別透過關聯式資料庫與社會網絡分析軟體，把該會幹部所參與的各種社會組織都納入參照，不只比較崇聖會與各組織的關係，也比較此網絡中其他數百個組織之間的關係；從組織之間共同吸納崇聖會幹部為成員的程度，來觀察這個社會網絡的特色。本文著重指出，在那些與崇聖會擁有共同會員程度較高的組織中，臺北崇聖會的社會位置，確實相當接近具有高度象徵性功能的文藝或文化保守團體；不過，官廳類或政治類組織的重要性，甚至比文藝類、文化類組織更高。另外，從整個網絡的角度來說，那些以大稻埕為中心、直接影響社會經濟或民眾生活的工商類、金融類、風俗教化類組織，才是真正維持崇聖會社會網絡運作的推動者；而且，在這個脈絡之下，若將以往被認為是崇聖會兩大支柱的瀛社與大正協會兩相比較，就能發現大正協會的社會屬性顯然與崇聖會更親近。於是本文的貢獻在於，以社會網絡與數據分析為基礎，指出崇聖會雖然表現為一個儒教團體的姿態，實際上它在當時政治甚至經濟領域的社會功能，可能較宗教或文化領域更為重要。
+      </p>
+      <p class="text-xs text-inkLight leading-relaxed bg-paper p-4 rounded-xl border border-[#E2D9C8]">
+        <strong>Abstract:</strong> This article starts with the understanding of the academic community about the "popularization" process of Confucianism in Taiwan... Thus, the contribution of this article lies in using social network analysis to highlight that although the Chong-sheng Society presents itself as a Confucian organization, its social functions in the political and even economic fields at the time were more significant than in the religious or cultural fields.
+      </p>
+    </div>
+  </div>
+
+  <!-- 核心數據與互動腳本 -->
+  <script>
+    // ==========================================
+    // 1. 歷史演進四階段資料
+    // ==========================================
+    const timelineData = [
+      {
+        badge: "階段一｜明鄭至清領時期（–1895）",
+        tag: "官學獨擅・排他性聖域",
+        title: "「廟學相倚」：科舉制度與帝制正當性的象徵",
+        summary: "臺灣儒教始於明鄭陳永華在臺南建聖廟、置明倫堂並開試儒童。清領時期延續唐代以來的「廟學相倚」體制，祭孔典禮完全由國家官員壟斷，一般民眾與商人即便家財萬貫，若無科舉功名或仕宦出身，皆無緣踏入宮牆。",
+        quote: "「省會正獻以總督若巡撫，一人主之……在城文武官，縣丞、千總以上咸與祭。」（龐鍾璐《文廟祀典考》）\n「蓋據其時，典禮宮牆嚴肅，無故不得擅開，丁祭屆期，惟曾側身黌序者得入殿以躋蹌，餘則在外遙望。」（《臺灣日日新報》1899年）",
+        highlights: [
+          "1893年臺北府儒學教授王元穉選拔160名佾生，嚴格限定「紳士紳商家、及世代清白不為賤隸者」方得入選（日後崇聖會編輯周咸熙即曾為府學佾生）。",
+          "歷史學家黃進興指出，帝制中國孔廟祀典具有高度「排他、壟斷的性質」，旨在彰顯皇權文教統治正當性。"
+        ],
+        footnotes: [1, 14, 15, 17, 18, 19, 20]
+      },
+      {
+        badge: "階段二｜政權轉換初期（1896–1899）",
+        tag: "殖民安撫・階級藩籬鬆動",
+        title: "臺北龍山寺祭孔與 1897 臺南孔廟復祭",
+        summary: "日治初期科舉與官學解紐，舊臺北孔廟一度充作衛戍病院並於1907年拆除。祭孔活動轉由殖民官方授意、民間紳士執行，成為總督府拉攏與安撫臺籍紳士的媒介，無科舉功名者也開始進入祭典核心。",
+        quote: "「鄙意本島此時欲擴充孔孟教會，當無論農工商賈何等品流，但其人非邪僻，有實心願與列者，皆可引之入會，不復以我教自私，僅許人從旁聽睹。」（空山同人〈擴充孔孟教會議〉，1899年）",
+        highlights: [
+          "1897年12月臺南孔廟復祭，特別強調由「內地人（日人）提出」，選出8臺籍、2日籍董事；其中臺籍董事陳修五並無清朝科舉功名，僅為基層吏員。",
+          "1897年臺北龍山寺祭孔時，先由臺北辦務署長行「帝國大祭禮」，最後開放「紳商人等隨意參拜」，展現殖民體制與突破傳統階級的雙重氣氛。"
+        ],
+        footnotes: [21, 23, 26, 31, 41, 42]
+      },
+      {
+        badge: "階段三｜組織制度化（1916–1918）",
+        tag: "內臺融和・善書與漢詩合流",
+        title: "臺北崇聖會成立：政商聯誼與民間宣講傳統",
+        summary: "1916年起，日人實業家木村匡主導的「大正協會」與臺北最大漢詩社「瀛社」合作舉辦祭孔。1918年12月21日正式成立常設「臺北崇聖會」，不僅承繼清代以來民間宣講與扶鸞著書傳統，更深嵌於「內臺融和」的殖民政治脈絡。",
+        quote: "「歷年之出席會員皆係臨時團體，此後因思組織常設祀孔典禮會，期將來圖孔廟之建築。」（木村匡，1918年10月30日）\n「改祀孔典禮會為崇聖會，使名目潤大。」（楊潤波，1918年12月21日創立總會）",
+        highlights: [
+          "1925年成立「孔道宣講團」（張希袞任主任），巡迴臺北、桃園、苗栗、宜蘭宣講孔道。",
+          "陸續發行《聖教報》（1926）、黃贊鈞主編《感應錄》（1933–1937，共38期）與《崇聖道德報》（1939起，並設漪蘭吟社），在戰時漢文刊物受限下延續漢詩與儒教論述。"
+        ],
+        footnotes: [34, 43, 46, 47, 53, 56, 58, 61, 64]
+      },
+      {
+        badge: "階段四｜孔廟重建與商業日常（1925–1939）",
+        tag: "稻艋資本・市民商業生活",
+        title: "辜顯榮主理重建臺北孔廟與商販祭孔促銷",
+        summary: "1925年2月成立「聖廟建設籌備處」，由辜顯榮承擔主理責任，大稻埕與艋舺紳商傾力資助，1927年大成殿完工，1939年完成今日規模。儒教祭典更進一步走出廟堂，融入大稻埕商販的日常促銷活動。",
+        quote: "「臺北市內永樂町三丁目疋頭商永成泰號，茲乘其店屋改築落成。訂於來十月三日，即舊曆八月廿七日孔聖誕辰，特於店中設置祭壇，恭祝先師聖誕。又於祭日前後數日，將其販賣之不退色關公セル竝冬貨減價大賣出，以表祝意。」（《臺灣日日新報》1926年10月2日）",
+        highlights: [
+          "孔廟重建資金高度仰賴大稻埕與艋舺商業家族（如辜顯榮、林熊徵、陳天來、郭廷俊等），顯示紳商經濟資本已取代昔日官學財政。",
+          "布商「永成泰號」將「恭祝孔聖誕辰」與「關公圖案賽璐璐布料大減價」結合，具體映證儒教民間化已深入市民商業生活。"
+        ],
+        footnotes: [32, 33, 49, 50, 51]
+      }
+    ];
+
+    function renderTimeline(index) {
+      const d = timelineData[index];
+      const container = document.getElementById('timeline-content');
+      const fnHtml = d.footnotes.map(n => `<span class="fn-ref" data-fn="${n}">${n}</span>`).join('');
+      container.innerHTML = `
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-vermilion/10 text-vermilion">${d.badge}</span>
+            <span class="text-xs font-bold text-celadon">${d.tag}</span>
+          </div>
+          <h3 class="font-serif-tc text-xl sm:text-2xl font-bold text-ink mb-3">${d.title} ${fnHtml}</h3>
+          <p class="text-sm sm:text-base text-inkLight leading-relaxed mb-5">${d.summary}</p>
+          <blockquote class="bg-paper border-l-4 border-gold p-4 rounded-r-xl mb-5 text-xs sm:text-sm font-serif-tc text-ink whitespace-pre-line leading-relaxed">
+            ${d.quote}
+          </blockquote>
+        </div>
+        <div class="bg-celadon/5 rounded-xl p-4 border border-celadon/20">
+          <div class="text-xs font-bold text-celadon mb-2">史料關鍵亮點：</div>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-ink list-disc list-inside">
+            ${d.highlights.map(h => `<li>${h}</li>`).join('')}
+          </ul>
+        </div>
+      `;
+      bindFootnoteEvents();
+    }
+
+    document.querySelectorAll('.timeline-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.timeline-btn').forEach(b => {
+          b.classList.remove('border-2', 'border-vermilion', 'bg-white', 'shadow-sm');
+          b.classList.add('border', 'border-[#E2D9C8]', 'bg-white/70');
+        });
+        btn.classList.remove('border', 'border-[#E2D9C8]', 'bg-white/70');
+        btn.classList.add('border-2', 'border-vermilion', 'bg-white', 'shadow-sm');
+        renderTimeline(parseInt(btn.dataset.stage));
+      });
+    });
+
+    // ==========================================
+    // 2. 表1：臺北崇聖會 71 位幹部名單與 7 巨頭
+    // ==========================================
+    const coreLeadersInfo = {
+      "林熊徵": {
+        zone: "Gephi 圖4位置：上方綠色區域（核心重疊區）",
+        bio: "臺北板橋人，林本源家族「益記」長子。曾任林本源製糖會社、臺灣日日新報社、新高銀行、日本拓殖等要職，1919年創立華南銀行並任總理。與郭廷俊、辜顯榮共同構成崇聖會網絡最核心的政商重疊社群。"
+      },
+      "辜顯榮": {
+        zone: "Gephi 圖4位置：上方偏右紫色區域（核心重疊區）",
+        bio: "彰化鹿港人，定居大稻埕，事業以中部農產與大裕行、大和商行為中心，任彰化銀行、臺灣日日新報社要職，為臺灣總督府評議會成員及首位臺籍貴族院議員。1925年起承擔臺北聖廟建設籌備處主理重任，並任崇聖會第二任會長。"
+      },
+      "郭廷俊": {
+        zone: "Gephi 圖4位置：右下方黃色區域（核心重疊區）",
+        bio: "臺北士林人，曾任稻江信用組合第二任組合長、林本源家族事業、臺灣軌道株式會社、臺灣合同電氣株式會社要職，並任臺北市役所多種委員會委員及臺北商業會副會長，其社團網絡與崇聖會高度親緣。"
+      },
+      "簡朗山": {
+        zone: "Gephi 圖4位置：最下方深藍色區域",
+        bio: "桃園人，曾任桃園街長、新竹州協議會員、臺灣總督府評議會員、日本帝國貴族院議員。1903年創辦桃崁輕便鐵道公司，亦為桃園吟社主要參與者。因地緣關係，其多數社團聚落位於圖4下方。"
+      },
+      "黃純青": {
+        zone: "Gephi 圖4位置：偏左下方橘色區域",
+        bio: "樹林人，創立樹林造酒公司生產紅酒致富，曾任樹林區長、樹林信用組合長、總督府評議會員、臺灣新民報社顧問，曾與林熊徵、郭廷俊同赴東京反對限制臺灣米進口政策。"
+      },
+      "許梓桑": {
+        zone: "Gephi 圖4位置：左下方天藍色區域",
+        bio: "基隆人，曾任基隆區長、臺北州協議會員、基隆同風會長、基隆總商會長、慶安宮管理人，亦是基隆漢文人中堅並積極參與瀛社。其地方組織聚落鮮明地分布在圖4左下方。"
+      },
+      "木村匡": {
+        zone: "Gephi 圖4位置：左上方粉紅色區域",
+        bio: "日本宮城縣人，1895年來臺，歷任總督府職員、臺北商工會常議員、臺灣商工銀行頭取，創辦臺灣商工學校，並為大正協會與臺北崇聖會創會會長。雖在臺北活動，但其社團網絡與崇聖會距離較遠，反映其跨族群政治攏絡的刻意跨越。"
+      }
+    };
+
+    const membersList = [
+      { name: "木村匡", role: "會長", core: true },
+      { name: "李景盛", role: "副會長", core: false },
+      { name: "呂鷹揚", role: "副會長", core: false },
+      { name: "林熊徵", role: "幹事", core: true },
+      { name: "吳昌才", role: "幹事", core: false },
+      { name: "許梓桑", role: "幹事", core: true },
+      { name: "林明德", role: "幹事", core: false },
+      { name: "簡朗山", role: "幹事", core: true },
+      { name: "黃純青", role: "幹事", core: true },
+      { name: "張鉞威", role: "幹事", core: false },
+      { name: "呂家聲", role: "幹事", core: false },
+      { name: "謝汝銓", role: "幹事", core: false },
+      { name: "陳廷植", role: "幹事", core: false },
+      { name: "陳祚年", role: "幹事", core: false },
+      { name: "陳培根", role: "幹事", core: false },
+      { name: "陳其春", role: "幹事", core: false },
+      { name: "張家坤", role: "幹事", core: false },
+      { name: "魏清德", role: "幹事", core: false },
+      { name: "林清月", role: "幹事", core: false },
+      { name: "郭廷俊", role: "幹事", core: true },
+      { name: "楊潤波", role: "幹事", core: false },
+      { name: "潘光楷", role: "幹事", core: false },
+      { name: "陳定國", role: "幹事", core: false },
+      { name: "歐陽光輝", role: "幹事", core: false },
+      { name: "蔡壽三", role: "幹事", core: false },
+      { name: "辜顯榮", role: "評議員", core: true },
+      { name: "洪以南", role: "評議員", core: false },
+      { name: "林鶴壽", role: "評議員", core: false },
+      { name: "林嵩壽", role: "評議員", core: false },
+      { name: "林祖壽", role: "評議員", core: false },
+      { name: "林柏壽", role: "評議員", core: false },
+      { name: "林松壽", role: "評議員", core: false },
+      { name: "林景仁", role: "評議員", core: false },
+      { name: "顏雲年", role: "評議員", core: false },
+      { name: "李種玉", role: "評議員", core: false },
+      { name: "余亦皋", role: "評議員", core: false },
+      { name: "謝鵬搏", role: "評議員", core: false },
+      { name: "王慶忠", role: "評議員", core: false },
+      { name: "游世清", role: "評議員", core: false },
+      { name: "陳朝駿", role: "評議員", core: false },
+      { name: "簡阿牛", role: "評議員", core: false },
+      { name: "林知義", role: "評議員", core: false },
+      { name: "李聲元", role: "評議員", core: false },
+      { name: "王純卿", role: "評議員", core: false },
+      { name: "鄭萬鎰", role: "評議員", core: false },
+      { name: "張孝侯", role: "評議員", core: false },
+      { name: "張希袞", role: "評議員", core: false },
+      { name: "簡揖", role: "評議員", core: false },
+      { name: "陳家猷", role: "評議員", core: false },
+      { name: "王式璋", role: "評議員", core: false },
+      { name: "李延禧", role: "評議員", core: false },
+      { name: "吳文秀", role: "評議員", core: false },
+      { name: "吳輔卿", role: "評議員", core: false },
+      { name: "劉育英", role: "評議員", core: false },
+      { name: "陳作淦", role: "評議員", core: false },
+      { name: "吳傳經", role: "評議員", core: false },
+      { name: "陳天來", role: "評議員", core: false },
+      { name: "黃君治", role: "評議員", core: false },
+      { name: "陳春輝", role: "評議員", core: false },
+      { name: "鄭永南", role: "評議員", core: false },
+      { name: "林國賓", role: "評議員", core: false },
+      { name: "黃石添", role: "評議員", core: false },
+      { name: "王作霖", role: "評議員", core: false },
+      { name: "陳自新", role: "評議員", core: false },
+      { name: "葉鍊金", role: "評議員", core: false },
+      { name: "張長懋", role: "評議員", core: false },
+      { name: "陳瑞禮", role: "評議員", core: false },
+      { name: "林湘沅", role: "評議員", core: false },
+      { name: "黃贊鈞", role: "評議員", core: false },
+      { name: "劉克明", role: "評議員", core: false },
+      { name: "劉建勵", role: "評議員", core: false }
+    ];
+
+    function renderMembers() {
+      const roleVal = document.getElementById('role-filter').value;
+      const query = document.getElementById('member-search').value.trim();
+      const grid = document.getElementById('members-grid');
+
+      const filtered = membersList.filter(m => {
+        const matchRole = roleVal === 'all' || (roleVal === 'core' ? m.core : m.role === roleVal);
+        const matchQuery = !query || m.name.includes(query) || m.role.includes(query);
+        return matchRole && matchQuery;
+      });
+
+      grid.innerHTML = filtered.map(m => {
+        const badgeColor = m.role === '會長' ? 'bg-vermilion text-white' :
+                           m.role === '副會長' ? 'bg-celadon text-white' :
+                           m.role === '幹事' ? 'bg-ink text-white' : 'bg-paperDark text-inkLight';
+        const coreClass = m.core ? 'border-gold bg-gold/5 hover:bg-gold/15 cursor-pointer ring-1 ring-gold/40' : 'border-[#E2D9C8] bg-paper/50';
+        const noteText = m.name === '辜顯榮' ? '評議員／後任會長' : m.role;
+        return `
+          <div class="p-2.5 rounded-lg border ${coreClass} transition flex flex-col justify-between" ${m.core ? `onclick="selectCoreLeader('${m.name}')"` : ''}>
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-serif-tc font-bold text-sm text-ink">${m.name}</span>
+              ${m.core ? '<span class="text-[10px] font-bold text-gold" title="網絡分析核心巨頭">★</span>' : ''}
+            </div>
+            <div class="mt-1.5 flex items-center justify-between">
+              <span class="text-[10px] px-1.5 py-0.5 rounded ${badgeColor}">${noteText}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectCoreLeader(name) {
+      const info = coreLeadersInfo[name];
+      if (!info) return;
+      document.getElementById('leader-bio-title').textContent = `${name}：網絡聚落與政商背景解析`;
+      document.getElementById('leader-bio-zone').textContent = info.zone;
+      document.getElementById('leader-bio-desc').textContent = info.bio;
+    }
+
+    document.getElementById('role-filter').addEventListener('change', renderMembers);
+    document.getElementById('member-search').addEventListener('input', renderMembers);
+
+    // ==========================================
+    // 3. 組織屬性對比圖表 (表3 vs. 表4)
+    // ==========================================
+    const attrComparisonData = [
+      { label: "政治類", all: 17, peripheral: 23, dadaocheng: 21, note: "大正協會、公益會、州/市協議會、府評、赤誠會等" },
+      { label: "工商類", all: 17, peripheral: 9, dadaocheng: 14, note: "臺北商工會、臺北商業會、大成會社、東瀛藥種、日本拓殖等" },
+      { label: "風俗教化", all: 12, peripheral: 14, dadaocheng: 12, note: "大稻埕同風會、大正協會、生活改善會、少年團後援會等" },
+      { label: "金融類", all: 7, peripheral: 9, dadaocheng: 12, note: "大成會社、稻江信用組合、彰化銀行、新高銀行、勸業無盡" },
+      { label: "官廳類", all: 6, peripheral: 14, dadaocheng: 9, note: "臺灣總督府、臺北州、臺北市、臺北廳（委任委員/區長）" },
+      { label: "文藝類", all: 7, peripheral: 14, dadaocheng: 2, note: "瀛社、有志吟會、食飯吟會（大稻埕集團中僅剩瀛社）" },
+      { label: "宗教類", all: 12, peripheral: 9, dadaocheng: 5, note: "臺北聖廟建設籌備處、佛教青年會" },
+      { label: "教育類", all: 7, peripheral: 0, dadaocheng: 7, note: "臺北盲啞學校、臺北市公學校保護者聯合會、少年團後援會" },
+      { label: "體育／娛樂", all: 3, peripheral: 5, dadaocheng: 7, note: "謝文達飛行後援會、社團法人臺北馬事協會" },
+      { label: "聯誼／公益／醫事／軍警", all: 12, peripheral: 5, dadaocheng: 11, note: "臺北北區友愛會、東洋醫道會臺灣支部、軍人會後援會等" }
+    ];
+
+    function renderAttrChart() {
+      const container = document.getElementById('attr-chart-container');
+      container.innerHTML = attrComparisonData.map(item => `
+        <div class="p-3 rounded-xl bg-paper/60 border border-[#E2D9C8]/70 hover:bg-paper transition">
+          <div class="flex flex-wrap items-center justify-between gap-1 mb-2">
+            <span class="font-bold text-sm text-ink">${item.label}</span>
+            <span class="text-xs text-inkLight">${item.note}</span>
+          </div>
+          <div class="space-y-1.5">
+            <!-- 全網絡 -->
+            <div class="flex items-center gap-2 text-xs">
+              <span class="w-20 text-inkLight shrink-0">全網絡基準</span>
+              <div class="flex-1 bg-white rounded-full h-2.5 overflow-hidden border border-[#E2D9C8]">
+                <div class="bg-[#8D99AE] h-full rounded-full" style="width: ${item.all * 3.8}%"></div>
+              </div>
+              <span class="w-9 text-right font-mono font-bold text-inkLight">${item.all}%</span>
+            </div>
+            <!-- 周邊18 -->
+            <div class="flex items-center gap-2 text-xs">
+              <span class="w-20 text-celadon font-medium shrink-0">周邊前5%</span>
+              <div class="flex-1 bg-white rounded-full h-2.5 overflow-hidden border border-[#E2D9C8]">
+                <div class="bg-celadon h-full rounded-full" style="width: ${item.peripheral * 3.8}%"></div>
+              </div>
+              <span class="w-9 text-right font-mono font-bold text-celadon">${item.peripheral}%</span>
+            </div>
+            <!-- 大稻埕33 -->
+            <div class="flex items-center gap-2 text-xs">
+              <span class="w-20 text-vermilion font-bold shrink-0">大稻埕前10%</span>
+              <div class="flex-1 bg-white rounded-full h-2.5 overflow-hidden border border-[#E2D9C8]">
+                <div class="bg-vermilion h-full rounded-full" style="width: ${item.dadaocheng * 3.8}%"></div>
+              </div>
+              <span class="w-9 text-right font-mono font-bold text-vermilion">${item.dadaocheng}%</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ==========================================
+    // 4. 36 個關鍵社團組織百科資料 (完整附錄)
+    // ==========================================
+    const orgs36 = [
+      { id: 1, name: "大正協會", loc: "大稻埕", cat: "政治", tags: ["政治", "風俗教化", "聯誼"], inFig3: true, inFig6: true, bg: "創立於1912年，首任會長為日人木村匡，該會的成員主體以北臺紳商為主，宗旨是促進臺日雙方的族群交流、融合；其中的臺籍成員，大多兼具漢學與日語素養，而且有不少瀛社成員。" },
+      { id: 2, name: "大成海上火災保險株式會社", loc: "臺北城內", cat: "工商", tags: ["工商", "金融"], inFig3: true, inFig6: true, bg: "成立於1920年，在日本南進政策的脈絡中，受到臺灣總督府、臺灣銀行大力支持，並且標榜「內臺融合」（日人指導、臺人資本）的產險公司。也是日治時期本店設在臺灣最大的產險公司，囊括臺灣大部分的重要商業家族於其中。" },
+      { id: 3, name: "大稻埕同風會", loc: "大稻埕", cat: "教化", tags: ["風俗教化"], inFig3: true, inFig6: true, bg: "成立於1919年，首任會長為林熊徵。「同風會」屬於日人對臺同化政策的協力組織，與殖民體制有緊密連結。" },
+      { id: 4, name: "大橋少年團後援會", loc: "大稻埕", cat: "教化", tags: ["政治", "風俗教化", "教育"], inFig3: false, inFig6: true, bg: "成立於1935年，是大稻埕紳士為籌組大橋公學校少年團而組成的後援會。「少年團」即今日所稱「童軍團」，大正初年這類組織引進臺灣時，多稱為「少年義勇團」，偏重軍事化教育；一九二○年代以後，臺灣的「少年團」運作減少軍事化色彩，但仍強調培養善良奉公的國民精神。" },
+      { id: 5, name: "日本拓殖株式會社", loc: "中壢", cat: "工商", tags: ["工商"], inFig3: false, inFig6: true, bg: "1919年成立，臺日合資，並以桃園商店為基礎、桃園廳為根據地的拓殖公司，鈴木岩治郎、小松吉久、林柏壽、林熊徵都是重要股東或公司幹部。" },
+      { id: 6, name: "生活改善會（稻江生活改善會）", loc: "大稻埕", cat: "教化", tags: ["風俗教化"], inFig3: false, inFig6: true, bg: "成立於1936年的臺北市北區生活改善會，或稱「稻江生活改善會」，宗旨在「促進社會教化，矯除陋習，鼓勵美風」。" },
+      { id: 7, name: "有志吟會", loc: "大稻埕", cat: "文藝", tags: ["文藝"], inFig3: true, inFig6: false, bg: "成立於1936年，創始者有謝汝銓、魏清德、黃純青等人，其他成員也以既有的瀛社成員為主，屬於瀛社的次級團體。第一次開會地點在大稻埕林佛國文源茶行內。" },
+      { id: 8, name: "佛教青年會", loc: "三板橋", cat: "文藝", tags: ["宗教"], inFig3: true, inFig6: true, bg: "或稱「臺灣佛教青年會」，屬於日本曹洞宗派下的組織，籌設於1916年，正式發會式辦在大正八年（1919）2月，地點則在東門外曹洞宗別院。首任會長為日僧大石堅童，幹事長為臺僧江善慧。" },
+      { id: 9, name: "赤誠會", loc: "三板橋", cat: "政治", tags: ["政治"], inFig3: false, inFig6: true, bg: "1924年成立於臺北的政治團體，以「尊重國體、振作國民精神、心身剛健」為組織目的。事務所設在三板橋大正町。1926年曾與勸善社合作舉辦孔子祭典。" },
+      { id: 10, name: "始政四十周年臺灣博覽會協贊會", loc: "臺北城內", cat: "政治", tags: ["政治"], inFig3: false, inFig6: true, bg: "成立於1935年，是為舉辦日本統治臺灣四十週年紀念博覽會而成立的委員會。由臺灣電力株式會社社長擔任會長、臺灣總督為名譽會員、各州廳知事擔任顧問，包含臺日各等官民在內，全臺會員、職員超過兩千人。事務所設在臺北城內表町。" },
+      { id: 11, name: "東洋醫道會臺灣支部", loc: "大稻埕", cat: "教化", tags: ["醫事"], inFig3: false, inFig6: true, bg: "成立於1928年2月。它是臺灣漢醫界受到日本漢醫學家南拜山與皇漢醫學復興運動的鼓舞，因而成立。主要成員為具有漢學背景的漢醫者、藥種商。事務所設在大稻埕永樂町。" },
+      { id: 12, name: "東瀛藥種貿易公司", loc: "大稻埕", cat: "工商", tags: ["工商"], inFig3: false, inFig6: true, bg: "成立於1918年10月，經營醫藥買賣業務，交易對象則以臺島與華南地區醫藥界為目標。重要創始者有顏雲年、林熊徵、簡阿牛、謝汝銓等人。" },
+      { id: 13, name: "社團法人臺北馬事協會", loc: "龍匣口", cat: "教化", tags: ["體育", "娛樂"], inFig3: false, inFig6: true, bg: "成立於1929年，以武德會馬術部日籍幹部為首，也吸納了少數臺籍民間紳士。這個組織的主要宗旨，是要將臺灣的賽馬活動制度化，每年春秋二季舉辦賽馬會。事務所設在龍匣口千歲町。" },
+      { id: 14, name: "帝國在鄉軍人會臺北市城北分會後援會", loc: "三板橋", cat: "政治", tags: ["政治", "軍事"], inFig3: false, inFig6: true, bg: "1930年由臺北市內臺日紳士，為了籌備該分會而協力創辦。帝國在鄉軍人會，1910年由日本陸軍中央創立，組織目的在於使退伍軍人成為基層社會各種運作的中堅力量，以達到統合軍民生活的目標。事務所在三板橋大正町。" },
+      { id: 15, name: "食飯吟會", loc: "大稻埕", cat: "文藝", tags: ["文藝"], inFig3: true, inFig6: false, bg: "成立於1922年，起先是由瀛社成員開始，後續又有星社、桃園吟社、竹社、天籟吟社、小鳴吟社成員加入。食飯吟會的活動，對於瀛社網絡的擴大有重要意義。早期開會常見選在大稻埕。" },
+      { id: 16, name: "新高銀行", loc: "大稻埕", cat: "工商", tags: ["金融"], inFig3: false, inFig6: true, bg: "1916年開業，是臺籍實業家陳朝駿、林熊徵、陳定國等人發起，主要的融資對象是臺灣的中小型茶商與製茶業者。1923年併入臺灣商工銀行。" },
+      { id: 17, name: "彰化銀行", loc: "臺中街", cat: "工商", tags: ["金融"], inFig3: false, inFig6: true, bg: "成立於1905年，是彰化紳士吳汝祥在日人官方授意下，集合中部紳士合作，以大租權補償公債為股本而創始。辜顯榮等北臺紳商亦擔任要職。" },
+      { id: 18, name: "臺北北區友愛會", loc: "大稻埕", cat: "教化", tags: ["公益", "警察"], inFig3: false, inFig6: true, bg: "成立於1932年，是臺北市內一個輔導受刑人出獄生活的民間組織。1934年，官方成立臺北州聯合保護會，指導管轄州下各受刑人保護組織，友愛會也屬於轄下一員。會址設在大稻埕日新町。" },
+      { id: 19, name: "臺北市", loc: "三板橋", cat: "政治", tags: ["官廳"], inFig3: true, inFig6: true, bg: "1920年設置，轄區就是原來舊臺北廳的直轄行政區，行政層級隸屬於臺北州下。日治時期的臺北市制度，一直持續到二戰結束。市役所地址在三板橋樺山町。" },
+      { id: 20, name: "臺北市公學校保護者聯合會", loc: "無特定", cat: "教化", tags: ["教育"], inFig3: false, inFig6: true, bg: "成立於1928年11月，由當時臺北市9所公學校的保護者會聯合而成。林熊徵、黃贊鈞、辜顯榮、楊潤波、謝汝銓都是創立時的社團幹部。" },
+      { id: 21, name: "臺北市協議會", loc: "三板橋", cat: "政治", tags: ["政治"], inFig3: true, inFig6: false, bg: "大正九年（1920）地方行政改制以後成立的民意代表機關。協議會員是名譽職，由市尹任命，會員身分大多為地方上的頭人紳士。協議會只有為地方政府提供建議的功能，沒有決策權，因此常被批評為「假自治」。" },
+      { id: 22, name: "臺北州", loc: "三板橋", cat: "政治", tags: ["官廳"], inFig3: true, inFig6: true, bg: "1920年設置，下轄6郡10街17庄。臺北州制度，一直持續到二戰結束。州廳位置設在臺北市三板橋樺山町。許梓桑、陳定國等曾任臺北州施設事項調查會委員。" },
+      { id: 23, name: "臺北州協議會", loc: "三板橋", cat: "政治", tags: ["政治"], inFig3: true, inFig6: true, bg: "性質與臺北市協議會相同，也是1920年地方行政改制時成立，會員多為地方有力紳商。" },
+      { id: 24, name: "臺北盲啞學校", loc: "大稻埕", cat: "教化", tags: ["教育"], inFig3: false, inFig6: true, bg: "早先由醫師木村謹吾自1917年開始，在大稻埕自宅二樓開設盲啞教育所，後於1920年，申請建立「私立盲啞學校」，1928年，改為「臺北州立盲啞學校」。" },
+      { id: 25, name: "臺北商工會", loc: "臺北城內", cat: "工商", tags: ["工商"], inFig3: true, inFig6: true, bg: "1895年以臺北日商為主力成立的商業團體。不過，1918年開始接納不少臺籍紳商加入。會址在臺北城內明石町。" },
+      { id: 26, name: "臺北商業會", loc: "大稻埕", cat: "工商", tags: ["工商"], inFig3: false, inFig6: true, bg: "1927年開始籌設，是以大稻埕、艋舺地區臺籍商人為首，但也吸納部分日籍商人的商業團體。首任會長是辜顯榮，副會長是吳昌才、郭廷俊，榮譽會長是林熊徵。" },
+      { id: 27, name: "臺北聖廟建設籌備處", loc: "大龍峒", cat: "文藝", tags: ["宗教"], inFig3: true, inFig6: true, bg: "由臺北崇聖會主導，為了執行臺北孔廟重建計畫與募集相關資金而成立的組織，成立於1925年2月，由辜顯榮承擔主理責任。" },
+      { id: 28, name: "臺北廳", loc: "三板橋", cat: "政治", tags: ["官廳"], inFig3: true, inFig6: true, bg: "明治三十四年（1901）設置，下轄6支廳。1909年合併基隆廳、深坑廳擴大成13支廳。1920年取消改設臺北州。崇聖會幹事潘光楷曾任臺北廳北投區長。" },
+      { id: 29, name: "臺灣公益會", loc: "無特定", cat: "政治", tags: ["政治", "風俗教化"], inFig3: true, inFig6: true, bg: "成立於1923年，是一個具有親總督府的政治立場，與臺灣文化協會對立的社會運動團體。參與者都是臺灣各地最有經濟實力與社會地位的頭人紳士，創立總會上一致贊同在會則加入「崇奉孔教」。" },
+      { id: 30, name: "臺灣米移入制限反對期成同盟會", loc: "大稻埕", cat: "政治", tags: ["政治", "工商"], inFig3: false, inFig6: true, bg: "1932年，因日本內地米穀豐收，米價暴跌，政府遂提出限制臺灣、朝鮮米穀進口日本的議案。臺灣米穀業者群起反對，全島串聯組成此會。會址設於大稻埕正米市場內。" },
+      { id: 31, name: "臺灣總督府", loc: "臺北城內", cat: "政治", tags: ["官廳"], inFig3: false, inFig6: true, bg: "清朝與日本簽訂馬關條約後，1895年5月日本政府制定「臺灣總督府假條例」，成立臺灣總督府，為殖民臺灣的最高綜合統治機關。" },
+      { id: 32, name: "臺灣總督府評議會", loc: "臺北城內", cat: "政治", tags: ["政治"], inFig3: true, inFig6: true, bg: "總督府設立的臺灣最高立法諮詢機構，只是顧問性質，沒有實際立法權。1921年開始由總督指派臺日民間紳士成為會員，主要目的在於制衡當時的臺灣議會設置請願運動。" },
+      { id: 33, name: "臺灣勸業無盡株式會社", loc: "臺北城內", cat: "工商", tags: ["金融"], inFig3: false, inFig6: true, bg: "成立於1915年，是以互助會形式經營的金融機構。戰後與另外三間無盡業者合組，後來改制為臺灣中小企業銀行股份有限公司。社址在臺北城內本町。" },
+      { id: 34, name: "稻江信用組合", loc: "大稻埕", cat: "工商", tags: ["金融"], inFig3: true, inFig6: true, bg: "成立於1917年，是以大稻埕為中心的區域性金融機關。首任組合長為陳朝駿，第二任組合長為郭廷俊。" },
+      { id: 35, name: "謝文達飛行後援會", loc: "無特定", cat: "教化", tags: ["體育"], inFig3: true, inFig6: true, bg: "謝文達（1901-1983）畢業於日本伊藤飛行機研究所，人稱「臺灣第一位飛行家」。1920年學成返臺舉行飛行表演造成轟動；同年臺日官紳遂組成「謝文達飛行後援會」，為謝氏籌資購買新飛機。" },
+      { id: 36, name: "瀛社", loc: "艋舺", cat: "文藝", tags: ["文藝"], inFig3: true, inFig6: true, bg: "1909年創社，活動地點以臺北為中心，創社會員有林馨蘭、謝汝銓、魏清德等人。社員有多位任職於《臺灣日日新報》，與日人官方的關係也相當良好。" }
+    ];
+
+    function renderOrgCards() {
+      const locVal = document.getElementById('loc-filter').value;
+      const query = document.getElementById('org-search').value.trim();
+      const grid = document.getElementById('org-cards-grid');
+
+      const mainLocs = ["大稻埕", "臺北城內", "三板橋", "艋舺"];
+      const filtered = orgs36.filter(o => {
+        const matchLoc = locVal === 'all' ||
+                         (locVal === '其他' ? !mainLocs.includes(o.loc) : o.loc === locVal);
+        const matchQuery = !query || o.name.includes(query) || o.bg.includes(query) || o.tags.some(t => t.includes(query));
+        return matchLoc && matchQuery;
+      });
+
+      grid.innerHTML = filtered.map(o => `
+        <div class="bg-white rounded-xl p-5 border border-[#E2D9C8] shadow-sm hover:shadow-md hover:border-vermilion/50 transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-paperDark text-ink">${o.loc}</span>
+              <div class="flex gap-1">
+                ${o.inFig3 ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-celadon/10 text-celadon font-medium">周邊前5%</span>' : ''}
+                ${o.inFig6 ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-vermilion/10 text-vermilion font-medium">大稻埕前10%</span>' : ''}
+              </div>
+            </div>
+            <h3 class="font-serif-tc font-bold text-lg text-ink mb-2">${o.id}. ${o.name}</h3>
+            <div class="flex flex-wrap gap-1 mb-3">
+              ${o.tags.map(t => `<span class="text-[11px] px-2 py-0.5 rounded-full bg-paper border border-[#E2D9C8] text-inkLight">${t}</span>`).join('')}
+            </div>
+            <p class="text-xs sm:text-sm text-inkLight leading-relaxed">${o.bg}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('loc-filter').addEventListener('change', renderOrgCards);
+    document.getElementById('org-search').addEventListener('input', renderOrgCards);
+
+    // ==========================================
+    // 5. 互動式 SVG 網絡圖 (圖3 & 圖6)
+    // ==========================================
+    let currentNetMode = 'fig6'; // 'fig6' or 'fig3'
+    let currentNetCat = 'all';
+
+    const catColors = {
+      "core": "#1E242B",
+      "政治": "#9E2A2B",
+      "工商": "#C69214",
+      "文藝": "#2D6A4F",
+      "教化": "#2563EB"
+    };
+
+    function renderSnaSvg() {
+      const svg = document.getElementById('sna-svg');
+      const cx = 400, cy = 280;
+
+      // 篩選要顯示的節點
+      const nodes = orgs36.filter(o => currentNetMode === 'fig6' ? o.inFig6 : o.inFig3);
+      const total = nodes.length;
+
+      let linesHtml = '';
+      let nodesHtml = '';
+
+      // 計算節點座標（雙圈層排列，模擬 Gephi 中心度距離）
+      const positionedNodes = nodes.map((o, i) => {
+        const isInner = (o.inFig3 && o.inFig6) && (o.name === "大正協會" || o.name === "臺灣公益會" || o.name === "臺北州協議會" || o.name === "臺北聖廟建設籌備處" || o.name === "臺北商工會" || o.name === "臺北市" || o.name === "大成海上火災保險株式會社" || o.name === "臺灣總督府評議會" || o.name === "大稻埕同風會");
+        const radius = currentNetMode === 'fig3' ? 195 : (isInner ? 128 : 228);
+        const angle = (i / total) * Math.PI * 2 - Math.PI / 2;
+        const x = cx + radius * Math.cos(angle) * 1.25;
+        const y = cy + radius * Math.sin(angle) * 0.92;
+        const r = isInner ? 13 : 9.5;
+        return { ...o, x, y, r, isInner };
+      });
+
+      // 繪製連線（中央崇聖會連向各節點 + 圖6模式下核心節點互相交織）
+      positionedNodes.forEach((n, idx) => {
+        const dimmed = currentNetCat !== 'all' && n.cat !== currentNetCat;
+        const strokeOp = dimmed ? 0.08 : (n.isInner ? 0.45 : 0.22);
+        const strokeW = n.isInner ? 2.2 : 1.2;
+        linesHtml += `<line x1="${cx}" y1="${cy}" x2="${n.x}" y2="${n.y}" stroke="#2D6A4F" stroke-opacity="${strokeOp}" stroke-width="${strokeW}" />`;
+
+        if (currentNetMode === 'fig6' && n.isInner) {
+          positionedNodes.forEach((m, jdx) => {
+            if (jdx > idx && m.isInner) {
+              linesHtml += `<line x1="${n.x}" y1="${n.y}" x2="${m.x}" y2="${m.y}" stroke="#9E2A2B" stroke-opacity="${dimmed ? 0.05 : 0.16}" stroke-width="1" />`;
+            }
+          });
+        }
+      });
+
+      // 繪製周邊節點
+      positionedNodes.forEach(n => {
+        const color = catColors[n.cat] || "#2D6A4F";
+        const dimmed = currentNetCat !== 'all' && n.cat !== currentNetCat;
+        const op = dimmed ? 0.2 : 1;
+        const shortName = n.name.length > 8 ? n.name.slice(0, 7) + '…' : n.name;
+        nodesHtml += `
+          <g class="network-node" style="opacity:${op}" onclick="selectSvgNode(${n.id})">
+            <circle cx="${n.x}" cy="${n.y}" r="${n.r}" fill="${color}" stroke="#FFFFFF" stroke-width="2"></circle>
+            <text x="${n.x}" y="${n.y + n.r + 13}" text-anchor="middle" font-size="11" font-weight="${n.isInner ? '700' : '500'}" fill="#1E242B">${shortName}</text>
+          </g>
+        `;
+      });
+
+      // 中央軸心：臺北崇聖會
+      nodesHtml += `
+        <g class="network-node" onclick="selectSvgCenter()">
+          <circle cx="${cx}" cy="${cy}" r="24" fill="#9E2A2B" stroke="#FAF7F2" stroke-width="3.5"></circle>
+          <text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">崇聖會</text>
+        </g>
+      `;
+
+      svg.innerHTML = `<g>${linesHtml}</g><g>${nodesHtml}</g>`;
+    }
+
+    function selectSvgNode(id) {
+      const o = orgs36.find(item => item.id === id);
+      if (!o) return;
+      document.getElementById('nd-badge').textContent = o.inFig3 && o.inFig6 ? '雙榜核心組織（周邊5% & 大稻埕10%）' : (o.inFig6 ? '大稻埕集團（整體中心度前10%）' : '周邊高度連結（加權中心度前5%）');
+      document.getElementById('nd-loc').textContent = `根據地：${o.loc}`;
+      document.getElementById('nd-title').textContent = o.name;
+      document.getElementById('nd-tags').innerHTML = o.tags.map(t => `<span class="px-2 py-0.5 bg-white rounded border border-[#D9CEBE] text-xs font-medium">${t}</span>`).join('');
+      document.getElementById('nd-desc').textContent = o.bg;
+      document.getElementById('nd-metric').textContent = o.name === '大正協會'
+        ? '整體中心度全網絡第 5 名（0.75），特徵向量中心度第 6 名（0.88），是連結大稻埕政商集團最關鍵的橋樑。'
+        : o.name === '瀛社'
+        ? '整體中心度全網絡第 16 名（0.67），特徵向量中心度第 46 名（0.61），在文藝象徵層面極重要，但遠離大稻埕政商核心聚落。'
+        : `該組織在崇聖會幹部網絡中與多個社團共享核心成員，展現日治時期臺北紳商跨界結社的緊密互動。`;
+    }
+
+    function selectSvgCenter() {
+      document.getElementById('nd-badge').textContent = '核心研究軸心';
+      document.getElementById('nd-loc').textContent = '根據地：大龍峒／大稻埕';
+      document.getElementById('nd-title').textContent = '臺北崇聖會';
+      document.getElementById('nd-tags').innerHTML = `<span class="px-2 py-0.5 bg-white rounded border border-[#D9CEBE] text-xs">儒教組織</span><span class="px-2 py-0.5 bg-white rounded border border-[#D9CEBE] text-xs">1918年創立</span>`;
+      document.getElementById('nd-desc').textContent = '成立於大正七年（1918）12月21日，前身為大正協會與瀛社合辦的臨時「祀孔典禮會」。首任會長為日人木村匡，第二任會長為辜顯榮。宗旨為「施行釋典、經營文廟」，1925年設立聖廟建設籌備處重建臺北孔廟。';
+      document.getElementById('nd-metric').textContent = '在 352 個組織網絡中位於核心樞紐，與周邊 18 個高加權中心度組織及大稻埕 33 個核心政商組織緊密交織。';
+    }
+
+    document.getElementById('net-mode-fig6').addEventListener('click', (e) => {
+      currentNetMode = 'fig6';
+      e.target.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-vermilion text-white transition';
+      document.getElementById('net-mode-fig3').className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-paper text-ink border border-[#D9CEBE] hover:bg-paperDark transition';
+      renderSnaSvg();
+    });
+
+    document.getElementById('net-mode-fig3').addEventListener('click', (e) => {
+      currentNetMode = 'fig3';
+      e.target.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-vermilion text-white transition';
+      document.getElementById('net-mode-fig6').className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-paper text-ink border border-[#D9CEBE] hover:bg-paperDark transition';
+      renderSnaSvg();
+    });
+
+    document.querySelectorAll('.net-cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentNetCat = btn.dataset.cat;
+        renderSnaSvg();
+      });
+    });
+
+    // ==========================================
+    // 6. 完整 121 條學術註腳與引用書目
+    // ==========================================
+    const footnotesAll = [
+      "江日昇著，方豪編校，《臺灣外紀》，頁236。",
+      "李世偉，《日據時代臺灣儒教結社與活動》，頁301-309；杜美芬，《祀孔人文暨禮儀空間之研究——以臺北孔廟為例》，頁130。除了祭孔活動以外，同屬清代官祀的文昌信仰，也有同樣的趨勢，參閱李朝凱，《清代至日治時期臺灣文昌信仰與地方社會》，頁114-121。",
+      "李威寰，《近代臺灣官方與民間儒教的論述競合》；尤其是第3章。",
+      "有關「儒家文化」與臺灣社會的關係，內政部轄下的「臺灣宗教資訊網」有面向大眾的說明。參閱劉怡君，〈儒家文化〉，2023年11月7日下載。",
+      "李世偉，《日據時代臺灣儒教結社與活動》，頁44；翁聖峰，〈日治時期臺灣孔教宗教辨————以臺灣文社及崇文社為論述中心〉，頁399-423；李威寰，《近代臺灣官方與民間儒教的論述競合》，頁372-374。",
+      "宋光宇、李世偉，〈台灣的書房、書院及其善書著作活動——從清代到現在〉，頁1-75。",
+      "黃贊鈞，〈臺北聖廟沿革〉，頁671-681。",
+      "高野史惠，《日據時期日台官紳的另外交流方式——以木村匡為例(1895-1925)》，頁63-88。",
+      "Nakajima Takahiro, \"Civil Spirituality and Confucian Piety Today: The Activities of Confucian Temples in Qufu, Taipei, and Changchun,\" pp. 157-162.",
+      "謝崇耀，〈《崇聖道德報》及其時代意義研究〉，頁141-186。",
+      "李威寰，《近代臺灣官方與民間儒教的論述競合》，第3、6、7章。",
+      "張翰，〈代祀闕里孔子廟碑〉，頁6。",
+      "高明士，《唐代東亞教育圈的形成》，頁189-190。",
+      "黃進興，〈象徵的擴張————孔廟祀典與帝國體制〉，頁53-54。",
+      "龐鍾璐，《文廟祀典考》，頁377-378。",
+      "龐鍾璐，《文廟祀典考》，頁380。",
+      "黃進興，〈象徵的擴張————孔廟祀典與帝國體制〉，頁68。",
+      "〈禮明樂備〉，《臺灣新報》，1897年9月16日，版1。",
+      "杜美芬，《祀孔人文暨禮儀空間之研究——以臺北孔廟為例》，頁160-161。",
+      "空山同人，〈擴充孔孟教會議〉，《臺灣日日新報》，1899年11月29日，版3。",
+      "空山同人，〈擴充孔孟教會議〉。",
+      "孔孟教會：1899年11月，新竹著名文人王石鵬在新竹關帝廟開演講會，倡設孔孟教會。根據王氏的演講，他倡設該會的動機，是著眼於「我臺灣自滄桑變後，風化頓更，文教之衰至此為極」，而儒教相對於佛、道、耶等宗教，「幾同風燭之明滅」。參閱王石鵬，〈孔孟教會〉，《臺灣日日新報》，1899年11月22日，版5。",
+      "〈臺南教育會〉，《臺灣新報》，1897年5月16日，版2。",
+      "謝明如，〈日治初期臺灣地方教育會之研究〉，頁238-240。",
+      "蔡國琳，16歲舉秀才，23歲補廩生；蔡夢熊，20歲舉秀才，26歲補廩生；黃修甫，20歲舉秀才；許廷光，清光緒癸未年舉秀才，乙酉年取進增生；商朝鳳，清光緒庚辰年舉秀才，辛巳〔按：《臺灣列紳傳》誤寫為「辛己」〕年廩生，癸未年補增生；楊鵬搏，19歲舉秀才，22歲候補廩生。至於陳霑慶〔按：又作慶霑〕，根據《臺南聖廟考》的紀錄，具有生員身分。參閱臺灣總督府編，《臺灣列紳傳》，頁285-286、290-291、294、315；山田孝使，《臺南聖廟考》，頁99。",
+      "臺灣總督府編，《臺灣列紳傳》，頁289。",
+      "奥村金太郎時任臺南縣國語傳習所囑託，滿留禎藏時任臺南縣內務部庶務課長。參閱「國語傳習所事務囑託奥村金太郎／月手當／義二付キ同所長へ照會／件(元臺南縣)」（1897年9月1日），〈明治三十年元臺南縣公文類纂進退永久保存第十卷秘書〉，《臺灣總督府檔案·舊縣公文類纂》，典藏號：00009532023；中央研究院臺灣史研究所「總督府職員錄系統」，2024年2月6日下載。",
+      "「臺灣紳章條規」（1896年10月23日），〈明治29年10月臺灣總督府報第24期〉，《臺灣總督府(官)報》，典藏號：0071000024a001。",
+      "〈臺南樂局之腐敗〉，《漢文臺灣日日新報》，1906年4月3日，版5。",
+      "〈臺南通信/孔子祭典〉，《臺灣日日新報》，1897年12月7日，版3。",
+      "〈釋菜盛式〉，《臺灣新報》，1897年9月30日，版1。",
+      "〈商人亦知崇孔〉，《臺灣日日新報》，1926年10月2日，版4。",
+      "參閱宋光宇，〈霞海城隍廟與大稻埕商業發展的關係〉，頁291-336。",
+      "〈祀孔典禮會創立〉，《臺灣日日新報》，1918年12月23日，版4。",
+      "〈崇聖會章程〉，《臺灣日日新報》，1918年12月24日，版3。",
+      "〈崇聖會章程〉，《臺灣日日新報》，1918年12月24日，版3。",
+      "本文對大正協會的介紹，主要參閱高野史惠，《日據時期日台官紳的另外交流方式——以木村匡為例(1895-1925)》，頁34-40；對瀛社的介紹，則主要參閱林正三、許惠玟編，《瀛社會志》，頁13-17、417-428。",
+      "高野史惠，《日據時期日台官紳的另外交流方式——以木村匡為例(1895-1925)》，頁99-108。",
+      "〈大正協會成立〉，《臺灣日日新報》，1912年10月9日，版6。",
+      "木村匡，〈大正協會の沿革に就て〉。",
+      "〈文廟移轉祭〉，《漢文臺灣日日新報》，1907年6月17日，版5。",
+      "杜美芬，《祀孔人文暨禮儀空間之研究——以臺北孔廟為例》，頁162-163。",
+      "〈大正協會議事〉，《臺灣日日新報》，1916年8月31日，版6。",
+      "〈臺北祀孔典禮〉，《臺灣日日新報》，1916年9月26日，版5；〈祀孔典禮會議〉，《臺灣日日新報》，1917年9月14日，版6；〈大正協會議事〉，《臺灣日日新報》，1918年10月3日，版7。",
+      "〈孔子祭協議〉，《臺灣日日新報》，1918年9月8日，版7；〈協議祀孔典禮〉，《臺灣日日新報》，1918年9月9日，版4。",
+      "〈祀孔慰勞會〉，《臺灣日日新報》，1918年10月30日，版6。",
+      "〈祀孔慰勞會〉。",
+      "黃贊鈞，〈臺北聖廟沿革〉，頁673。",
+      "〈聖廟籌建磋商會〉，《臺灣日日新報》，1925年1月8日，版4；黃贊鈞，〈臺北聖廟沿革〉，頁673。",
+      "黃贊鈞，〈臺北聖廟沿革〉，頁673。1926年11月，為了監工便利，籌備處又轉移到大龍峒保安宮內。見〈聖廟籌備處移轉保安宮內〉，《臺灣日日新報》，1926年11月11日，版4。",
+      "黃贊鈞，〈臺北聖廟沿革〉，頁673-674。",
+      "〈孔道宣講會〉，《臺灣日日新報》，1925年11月3日，版4；〈萬華孔道宣講會〉，《臺灣日日新報》，1925年11月15日，版4；〈第六回孔道宣講〉，《臺灣日日新報》，1925年12月6日，版4。",
+      "〈孔道宣講團之責任〉，《臺灣日日新報》，1925年12月13日，版4。",
+      "〈桃園宣講孔道〉，《臺灣日日新報》，1926年3月19日，版4；〈苗栗宣講孔敎〉，《臺灣日日新報》，1926年4月22日，版4；〈孔道宣講團到宜蘭大受歡迎可見人心未死〉，《臺灣日日新報》，1926年5月15日，版4。",
+      "李石岑，〈公開投稿/孔道宣講團停止感想〉，《臺灣日日新報》，1930年11月5日，版8；〈臺北孔道宣講團假媽祖宮宣講聖道 五六七三日間繼續講演〉，《臺灣日日新報》，1935年11月5日，版8。",
+      "〈聖教報社新成立〉，《臺灣日日新報》，1926年3月29日，版4。",
+      "〈聖教報社新成立〉，《臺灣日日新報》，1926年3月29日，版4。",
+      "〈籌設臺灣道德報社 發刊感應錄雜誌廣頒全島同志不取料金〉，《臺灣日日新報》，1933年10月2日，版8。",
+      "周咸熙是臺灣道德報社正式編輯之一，黃寶樹則掛名編輯兼發行人。參閱〈恭賀新禧〉，《感應錄》第37號（1937年2月），扉頁照片；《感應錄》各期版權頁。《感應錄》文獻的保存現況頗為分散，目前以收入資料彙編並出版者較易得見。參閱王見川、李世偉等編，《民間私藏臺灣宗教資料彙編：民間信仰・民間文化第一輯》第26冊（臺北：博揚文化事業有限公司，2009年），頁346-464；王見川、李世偉等編，《民間私藏臺灣宗教資料彙編：民間信仰・民間文化第二輯》第26冊（臺北：博揚文化事業有限公司，2010年），頁506-539。",
+      "〈感應錄停刊〉，《臺灣日日新報》，1937年3月31日，夕刊，版4。",
+      "〈道德報發刊及書道部創立奉告祭〉，頁6。",
+      "關於《感應錄》、《崇聖道德報》出版人員的關係網絡，可參閱謝崇耀，〈《崇聖道德報》及其時代意義研究〉，頁149-150；李威寰，《近代臺灣官方與民間儒教的論述競合》，頁187-190。",
+      "聞樵，〈漪蘭吟社〉，頁1793-1795；智慧型全台詩資料庫，〈猗蘭吟社〉，2024年1月25日下載。",
+      "《崇聖道德報》之所以能在戰爭期間、臺灣漢文刊物被嚴格取締的時期順利出版，可能與以下現象有關：日人有意將那些不與官方唱反調的漢文雜誌（例如《風月報》），當作面向亞洲漢文社群的宣傳工具。參閱陳培豐，《想像和界線———臺灣語言文體的混生》（臺北：群學出版有限公司，2013年），頁272-289；李威寰，《近代臺灣官方與民間儒教的論述競合》，頁467-468。《崇聖道德報》文獻的保存現況頗為分散，目前以博揚出版的資料彙編相對較完整。參閱王見川、李世偉等編，《民間私藏臺灣宗教資料彙編：民間信仰・民間文化第二輯》第26冊，頁1-505。",
+      "鷺州吟社：昭和九年（1934）成立，創設者包括李種玉、種玉長子聲元（1861-1948）。參閱智慧型全台詩資料庫，〈鷺州吟社〉，2024年1月25日下載。李金柯為種玉次子。參閱黃洪炎編，《瀛海詩集》，頁15。",
+      "陳兆南，〈台灣的善書宣講初探〉，頁1-37；李世偉〈日治時期臺灣的宣講勸善〉，頁111-135。",
+      "高野史惠就曾針對木村匡個人的思維模式，指出木村提倡祭孔的動機，其實帶有拉攏臺人紳商的成分。參閱氏著，《日據時期日台官紳的另外交流方式——以木村匡為例(1895-1925)》，頁69-72。",
+      "「圖論」源於數學領域，簡單地說，就是以「點」、「線」，以及線的「方向」等元素為基礎，繪製網絡圖，並統計這些元素所呈現的數據，來表達複雜的社會網絡關係。參閱約翰·斯科特（John Scott）著、劉軍譯，《社會網絡分析法》，頁17-21、70-75。",
+      "翁聖峰，《日據時期臺灣新舊文學論爭新探》，尤其是第7章；高野史惠，《日據時期日台官紳的另外交流方式——以木村匡為例(1895-1925)》，頁69-71；謝崇耀，《日治時期臺北州漢詩文化空間之發展與研究》，頁69。",
+      "關於本文所呈現崇聖會網絡重要社團組織的歷史背景，請參閱本文「附錄」。",
+      "官廳類組織的類別定義，就是官方行政機構。有時候，臺人紳士會被招攬，參與官廳組織的委員會，或擔任其他基層公職、顧問職務。例如：崇聖會幹事中，許梓桑（1874-1945）、陳定國（1882-1959）等人都曾擔任臺北州「施設事項調查會」委員，潘光楷（1880-1967）曾擔任臺北廳北投區長。在本文資料庫中，就把這些社會活動歸屬到臺北州或臺北廳等官廳類組織。",
+      "許雪姬，〈臺灣總督府的「協力者」林熊徵——————日據時期板橋林家研究之二〉，頁84-85。",
+      "〈臺灣公益會詳報〉，《臺灣日日新報》，1923年11月10日，版6。",
+      "〈臺灣公益會詳報〉。",
+      "日治時期官方常以古典詩唱和或優遇詩社成員，當作攏絡臺人紳士的手段，相關研究可參閱楊永彬，〈日本領臺初期日臺官紳詩文唱和〉，頁105-181；王幼華，〈日本帝國與殖民地臺灣的文化構接——以瀛社為例〉，頁29-50。",
+      "本文「圖4」、「圖5」的網絡圖布局（layout）方式，都是使用Gephi 提供的 ForceAtlas2 布局法。這種布局方式，是一種力引導算法（force-directed algorithm），它根據某節點與其他節點的連結強度——引力（attraction force）與斥力（repulsion force）——來決定該節點的位置。由於本文的網絡中，節點跟節點之間沒有方向性（undirected），因此可以直接把兩點之間的連結權重，視為引力或斥力的大小。權重越高，引力就越大，節點的位置就越靠近中央；相對而言，權重越低，斥力就越大，節點位置就越靠近邊緣。參閱 Devangana Khokhar, Gephi Cookbook, pp. 64-74; Mathieu Jacomy, Tommaso Venturini, Sebastien Heymann and Mathieu Bastian, \"ForceAtlas2, a Continuous Graph Layout Algorithm for Handy Network Visualization Designed for the Gephi Software,\" p. 2。",
+      "林熊徵：臺北板橋人，林本源家族「益記」長子，兼祧「永記」。曾任林本源製糖會社、臺灣日日新報社、新高銀行、日本拓植等公司的重要幹部，1919年創立華南銀行，擔任總理。參閱張子文等，《臺灣歷史人物小傳————明清暨日據時期》，頁272-273。",
+      "辜顯榮：彰化鹿港人，後定居大稻埕，其事業以中部農產業，與「大裕行」、「大和商行」為重心，曾任彰化銀行、臺灣日日新報社重要職務。辜氏不僅是臺灣總督府評議會成員，還是日本帝國貴族院第一位臺籍議員。參閱張子文等，《臺灣歷史人物小傳———明清暨日據時期》，頁583-584。",
+      "郭廷俊：臺北士林人，曾任稻江信用組合、林本源家族事業、臺灣軌道株式會社、臺灣合同電氣株式會社等公司要職，也擔任過臺北市役所多種委員會的委員職務。參閱原幹洲，《南進日本之第一線に起つ――新臺灣之人物》，頁732-734。",
+      "簡朗山：桃園人，曾任桃園街長、新竹州協議會員、臺灣總督府評議會員、日本帝國貴族院議員。1903年，創辦桃崁輕便鐵道公司；簡氏也是桃園吟社的主要參與者。參閱張子文等，《臺灣歷史人物小傳—————明清暨日據時期》，頁783；鄭政誠總編纂，《續修桃園市志(下冊)》，頁609-611。",
+      "黃純青：樹林人，日治時期曾創立樹林造酒公司，生產紅酒，因而致富。曾任樹林區長、樹林信用組合與畜產組合長、桃園水利組合評議員、臺灣總督府評議會員、臺灣新民報社顧問。並曾與林熊徵（1881-1956）、郭廷俊等人同赴東京，為反對臺灣米進口日本限制政策陳情。參閱張子文等，《臺灣歷史人物小傳——明清暨日據時期》，頁605-606。",
+      "許梓桑：基隆人，曾任基隆區長、臺北州協議會員、基隆同風會長、基隆總商會會長、基隆信用組合監事；長期擔任基隆慶安宮管理人，也是大竿林代天宮的創建者之一。許氏也是基隆地區漢文人的中堅人物，積極參與瀛社活動。參閱鄭俊彬編纂，《重修基隆市志 卷七・人物志·列傳篇》（基隆：基隆市政府，2001年），頁31-32；〈基隆信用組合總會圓滿裡に終了〉，《臺灣日日新報》，1920年1月21日，版3；〈基隆總商會總會會長及諸役員改選將積極的圖商業繁榮〉，《臺灣日日新報》，1936年5月6日，版4。",
+      "關於這些社團組織的歷史背景，請參閱本文「附錄」。",
+      "〈孔子祭 赤誠會勸善社 主催の下に〉，《臺灣日日新報》，1926年12月8日，版2。",
+      "點度中心度是指某一節點連結到網絡中其他節點的比例，假設某個網絡中有100個節點，而節點A可以連結到其中99個節點，那A的點度中心度就是99/99=1；如果節點B連結到其中的50個節點，那B的點度中心度就是50/99=0.51。",
+      "婆娑會、有志吟會、食飯吟會雖然都是由瀛社社員組成，屬於瀛社的次級團體，但是它們在這個網絡中的距離也沒有很接近。這是因為瀛社內的一些重要巨紳，例如林熊徵、吳昌才（1883-1928）、許梓桑，都沒有加入這些比較活躍的次級團體。由此可見，瀛社內部的社會網絡也是一個值得分析的議題。",
+      "高野史惠，《日據時期日台官紳的另外交流方式—————以木村匡為例(1895-1925)》，頁36-37。",
+      "林中純、袁方，《臺灣金融事業史》，頁53-54；連克、曾耀鋒，〈經營理念與派別之爭：日治時期大成火災海上保險株式會社經營始末〉，頁43-84；〈大成保險計畫 本島資本家を中心〉，《臺灣日日新報》，1919年11月19日，版2。",
+      "林麗卿，《日治時期臺灣的社教團體與社會變革——以台北州「同風會」為例》；〈同風會發會式〉，《臺灣日日新報》，1919年5月10日，版6。",
+      "李新元，《日治時期臺灣少年團之研究》（臺北：國立臺灣師範大學臺灣史研究所碩士論文，2019年），頁16-18、21、37-38；〈大橋少年團組後援會有力者為發起〉，《臺灣日日新報》，1935年8月22日，版8。",
+      "〈日本拓殖設立 桃園廳下に〉，《臺灣日日新報》，1919年9月18日，版2；〈籌設日本拓殖〉，《臺灣日日新報》，1919年9月19日，版5；〈日本拓殖總會〉，《臺灣日日新報》，1919年11月22日，版2。",
+      "〈稻江生活改善會總會及發會式 教育局長知事等臨席〉，《臺灣日日新報》，1936年6月18日，版8。",
+      "臺灣瀛社詩學會，〈有志吟會〉，2024年1月12日下載。",
+      "江燦騰，《臺灣佛教史》，頁131-132；〈青年會發會〉，《臺灣日日新報》，1919年2月20日，版6。",
+      "〈赤誠會〉，頁1；〈赤誠會會則〉，頁5-6。",
+      "臺灣博覽會協贊會編，《始政四十周年紀念臺灣博覽會協贊會誌》，頁37-48。",
+      "陳昭宏，《日治時期臺灣皇漢醫道復活運動》，頁79、86。",
+      "〈東瀛藥種貿易公司〉，《臺灣日日新報》，1918年10月24日，版3；〈東瀛藥種創立總會〉，《臺灣日日新報》，1918年10月24日，版5。",
+      "和田奈穗實，《日治時期臺北地區的賽馬活動》，頁21-25；殖產局農務課，〈本島競馬の沿革竝に之が現況-四 競馬團體竝に之が組織の變遷〉，頁13。",
+      "郭循春，〈近代日本軍隊的「國民」統制機制及其演進〉，頁68-69；〈城北分會後援會成立〉，《臺灣日日新報》，1930年5月12日，版2。",
+      "臺灣瀛社詩學會，〈食飯吟會〉，2024年1月12日下載。",
+      "張怡敏，〈新高銀行與北臺灣茶葉的資金流動——兼論桃園地區三支店的經營〉，頁181；第一銀行110週年編史組編，《第一銀行110年史》，頁40。",
+      "莊伯和，〈彰化銀行100年〉，頁53。",
+      "莫迺碩，《重修臺灣省通志·卷七：政治志(法制篇)》，頁466-469；臺灣總督府編，《臺灣社會事業要覽》，頁199。",
+      "臺北市文獻委員會編印，《臺北市志·卷三・政制志・行政篇》，頁81。",
+      "〈臺北市公學保護者聯合會創立總會 三日舉發會式〉，《臺灣日日新報》，1928年11月5日，版6。",
+      "李鎧揚，〈街庄行政與協議會〉，頁12-13。",
+      "黃秀政，《續修臺北縣志·卷四・政事志・第一篇·行政》，頁27。",
+      "李佩欣，《臺灣視障教育發展——以臺北市立啟聰學校為探討中心》，頁24-25、126；〈臺北に於ける社會事業(二) 臺北盲啞學校〉，《臺灣日日新報》，1920年10月26日，版3。",
+      "趙祐志，《日據時期臺灣商工會的發展(1895-1937)》，頁11；〈島人加入商工會〉，《臺灣日日新報》，1918年10月20日，版5。",
+      "〈臺北商業會名譽會長顧問得承諾就任〉，《臺灣日日新報》，1928年1月21日，版4。",
+      "杜美芬，《祀孔人文暨禮儀空間之研究——以臺北孔廟為例》，頁145。",
+      "黃秀政，《續修臺北縣志·卷四・政事志・第一篇·行政》，頁26-27。",
+      "許雪姬，〈臺灣總督府的「協力者」林熊徵————日據時期板橋林家研究之二〉，頁84-85。",
+      "張志明，《日治時期農業統制下的臺灣米穀政策研究》，頁13-16；〈臺灣米移入統制反對全島米穀關係者大會倡設期成同盟會打電於中央要路歷訪總督府陳情〉，《臺灣日日新報》，1932年7月28日，版8。",
+      "吳密察，〈臺灣總督府〉，2024年1月15日下載。",
+      "何義麟，〈臺灣總督府評議會〉，2023年10月21日下載。",
+      "徐國章，〈臺灣日治時期的標會行業——無盡業〉，2023年7月28日下載。",
+      "大園市藏，《現代臺灣史》，頁193-194；〈稻江信用組合總會〉，《臺灣日日新報》，1917年10月12日，版6；〈新陣容を整へた 稻江信用組合 郭廷俊氏組合長就任 本期配當年六分決定〉，《臺灣日日新報》，1928年1月20日，版2。",
+      "大竹文輔，《臺灣航空發達史》，頁497-500；〈謝氏後援會昨日長官邸て開催〉，《臺灣日日新報》，1920年9月25日，版4。",
+      "黃美娥，〈瀛社〉，2023年10月11日下載。"
+    ];
+
+    const bibliographyHtml = `
+      <div>
+        <h4 class="font-serif-tc font-bold text-base text-ink border-b border-[#E2D9C8] pb-1 mb-2">一、報刊、檔案與數位資料庫</h4>
+        <ul class="space-y-1 list-disc list-inside">
+          <li>《崇聖道德報》</li>
+          <li>《感應錄》</li>
+          <li>《漢文臺灣日日新報》</li>
+          <li>《臺灣日日新報》</li>
+          <li>《臺灣新報》</li>
+          <li>《臺灣總督府(官)報》，典藏號：0071000024a001。南投：國史館臺灣文獻館藏。</li>
+          <li>《臺灣總督府檔案 舊縣公文類纂》，典藏號：00009532023。南投：國史館臺灣文獻館藏。</li>
+          <li>中央研究院臺灣史研究所，「總督府職員錄系統」，網址：https://who.ith.sinica.edu.tw/。</li>
+          <li>何義麟，〈臺灣總督府評議會〉，https://nrch.culture.tw/twpedia.aspx?id=5842，2023年10月21日下載。</li>
+          <li>吳密察，〈臺灣總督府〉，https://nrch.culture.tw/twpedia.aspx?id=3696，2024年1月15日下載。</li>
+          <li>徐國章，〈臺灣日治時期的標會行業——無盡業〉，https://www.th.gov.tw/epaper/site/page/163/2364，2023年7月28日下載。</li>
+          <li>智慧型全台詩資料庫，〈猗蘭吟社〉，https://db.nmtl.gov.tw/site5/pclubinfo?id=000079，2024年1月25日下載。</li>
+          <li>智慧型全台詩資料庫，〈鷺州吟社〉，https://db.nmtl.gov.tw/site5/pclubinfo?id=000164，2024年1月25日下載。</li>
+          <li>黃美娥，〈瀛社〉，https://nrch.culture.tw/twpedia.aspx?id=4541，2023年10月11日下載。</li>
+          <li>臺灣瀛社詩學會，〈有志吟會〉，https://www.tpps.org.tw/web/about/bylaws.jsp?cp_id=CP1638777181470，2024年1月12日下載。</li>
+          <li>臺灣瀛社詩學會，〈食飯吟會〉，https://www.tpps.org.tw/web/about/bylaws.jsp?cp_id=CP1635500830310，2024年1月12日下載。</li>
+          <li>劉怡君，〈儒家文化〉，https://religion.moi.gov.tw/Knowledge/Content?ci=2&cid=555，2023年11月7日下載。</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-serif-tc font-bold text-base text-ink border-b border-[#E2D9C8] pb-1 mb-2">二、中文與日文專書</h4>
+        <ul class="space-y-1 list-disc list-inside">
+          <li>大竹文輔，《臺灣航空發達史》，臺北：臺灣國防義會航空部，1939。</li>
+          <li>大園市藏，《現代臺灣史》，臺北：日本植民地批判社，1934。</li>
+          <li>山田孝使，《臺南聖廟考》，臺南：高畠怡三郎，1918。</li>
+          <li>王見川、李世偉等編，《民間私藏臺灣宗教資料彙編：民間信仰・民間文化第一輯》第26冊，臺北：博揚文化事業有限公司，2009年。</li>
+          <li>王見川、李世偉等編，《民間私藏臺灣宗教資料彙編：民間信仰・民間文化第二輯》第26冊，臺北：博揚文化事業有限公司，2010年。</li>
+          <li>江日昇著，方豪編校，《臺灣外紀》，臺北：臺灣銀行經濟研究室，1960。</li>
+          <li>江燦騰，《臺灣佛教史》，臺北：五南圖書出版股份有限公司，2009。</li>
+          <li>李世偉，《日據時代臺灣儒教結社與活動》，臺北：文津出版社，1999。</li>
+          <li>李威寰，《近代臺灣官方與民間儒教的論述競合》，臺北：新文豐出版股份有限公司，2023。</li>
+          <li>林中純、袁方，《臺灣金融事業史》，臺北：良友出版社，1958。</li>
+          <li>林正三、許惠玟編，《瀛社會志》，臺北：文史哲出版社，2008。</li>
+          <li>約翰·斯科特（John Scott）著，劉軍譯，《社會網絡分析法》，重慶：重慶大學出版社，2016。</li>
+          <li>原幹洲，《南進日本之第一線に起つ――新臺灣之人物》，臺北：拓務評論臺灣支社，1936。</li>
+          <li>翁聖峰，《日據時期臺灣新舊文學論爭新探》，臺北：五南圖書出版股份有限公司，2007。</li>
+          <li>高明士，《唐代東亞教育圈的形成》，臺北：國立編譯館中華叢書編審委員會，1984。</li>
+          <li>張子文等編，《臺灣歷史人物小傳———明清暨日據時期》，臺北：國家圖書館，2006。</li>
+          <li>第一銀行 110週年編史組編，《第一銀行110年史》，臺北：第一商業銀行，2009。</li>
+          <li>莫迺碩，《重修臺灣省通志·卷七：政治志（法制篇）》，南投：臺灣省文獻委員會，1990。</li>
+          <li>陳培豐，《想像和界線——臺灣語言文體的混生》，臺北：群學出版有限公司，2013年。</li>
+          <li>黃洪炎編，《瀛海詩集》，臺北：臺灣詩人名鑑刊行會，1940。</li>
+          <li>黃秀政，《續修臺北縣志・卷四・政事志・第一篇・行政》，北縣：臺北縣政府，2005。</li>
+          <li>黃進興，《儒教的聖域》，香港：三聯書店（香港）有限公司，2015。</li>
+          <li>臺北市文獻委員會編印，《臺北市志・卷三・政制志・行政篇》，臺北：臺北市政府，1987。</li>
+          <li>臺灣博覽會協贊會編，《始政四十周年紀念臺灣博覽會協贊會誌》，臺北：成文出版社有限公司，2010。</li>
+          <li>臺灣總督府編，《臺灣列紳傳》，臺北：編者，1916。</li>
+          <li>臺灣總督府編，《臺灣社會事業要覽》，臺北：編者，1934。</li>
+          <li>趙祐志，《日據時期臺灣商工會的發展（1895-1937）》，北縣：稻香出版社，1998。</li>
+          <li>鄭俊彬編纂，《重修基隆市志·卷七・人物志・列傳篇》，基隆：基隆市政府，2001。</li>
+          <li>鄭政誠總編纂，《續修桃園市志（下冊）》，桃園：桃園市公所，2014。</li>
+          <li>龐鍾璐，《文廟祀典考》，臺北：中國禮樂學會，1977。</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-serif-tc font-bold text-base text-ink border-b border-[#E2D9C8] pb-1 mb-2">三、期刊論文、專書論文與學位論文</h4>
+        <ul class="space-y-1 list-disc list-inside">
+          <li>〈赤誠會〉，《宇宙的心》，7，臺北，1926，頁1。</li>
+          <li>〈赤誠會會則〉，《宇宙的心》，7，臺北，1926，頁5-6。</li>
+          <li>木村匡，〈大正協會の沿革に就て〉，收於木村匡編，《大正協會創立十周年記念文集》臺北：大正協會，1922，卷首。</li>
+          <li>王幼華，〈日本帝國與殖民地臺灣的文化構接————以瀛社為例〉，《臺灣學研究》，7，臺北，2009，頁29-50。</li>
+          <li>宋光宇、李世偉，〈台灣的書房、書院及其善書著作活動——從清代到現在〉，收於國立成功大學中國文學系編，《第一屆臺灣儒學研究國際學術研討會論文集》，臺南：臺南市文化中心，1997，頁1-75。</li>
+          <li>宋光宇，〈霞海城隍廟與大稻埕商業發展的關係〉，《中央研究院歷史語言研究所集刊》，62:2，臺北，1993，頁291-336。</li>
+          <li>李世偉，〈日治時期臺灣的宣講勸善〉，《臺北文獻（直字）》，119，臺北，1997，頁111-135。</li>
+          <li>李佩欣，《臺灣視障教育發展———————以臺北市立啟聰學校為探討中心》，臺北：國立台灣師範大學臺灣史研究所碩士論文，2014。</li>
+          <li>李朝凱，《清代至日治時期臺灣文昌信仰與地方社會》，臺中：逢甲大學歷史與文物管理研究所碩士論文，2007。</li>
+          <li>李新元，《日治時期臺灣少年團之研究》，臺北：國立臺灣師範大學臺灣史研究所碩士論文，2019。</li>
+          <li>李鎧揚，〈街庄行政與協議會〉，《臺灣學通訊》，117，臺北，2020，頁11-13。</li>
+          <li>杜美芬，《祀孔人文暨禮儀空間之研究——以臺北孔廟為例》，桃園：中原大學建築學系碩士學位論文，2003。</li>
+          <li>和田奈穗實，《日治時期臺北地區的賽馬活動》，臺北：國立臺灣師範大學臺灣史研究所碩士論文，2019。</li>
+          <li>林麗卿，《日治時期臺灣的社教團體與社會變革————以台北州「同風會」為例》，臺中：國立中興大學歷史學系碩士論文，1997。</li>
+          <li>翁聖峰，〈日治時期臺灣孔教宗教辨————以臺灣文社及崇文社為論述中心〉，收於殷善培主編，《文學視域》，臺北：臺灣學生書局，2009，頁399-423。</li>
+          <li>高野史惠，《日據時期日台官紳的另外交流方式——以木村匡為例(1895-1925)》，臺南：國立成功大學臺灣文學研究所碩士論文，2008。</li>
+          <li>張志明，《日治時期農業統制下的臺灣米穀政策研究》，臺北：國立政治大學日本語文研究碩士論文，2012。</li>
+          <li>張怡敏，〈新高銀行與北臺灣茶葉的資金流動——兼論桃園地區三支店的經營〉，收於李力庸主編，《經緯桃園：2018桃園學》，桃園：桃園市政府文化局，2019，頁181-215。</li>
+          <li>張翰，〈代祀闕里孔子廟碑〉，收於陳鎬輯，《闕里志》，揚州：廣陵書社[明刊清補印本]，2004，頁992-996。</li>
+          <li>莊伯和，〈彰化銀行100年〉，《歷史月刊》213，2005，頁52-59。</li>
+          <li>許雪姬，〈臺灣總督府的「協力者」林熊徵——日據時期板橋林家研究之二〉，《近代史研究所集刊》，23，臺北，1994，頁53-88。</li>
+          <li>連克、曾耀鋒，〈經營理念與派別之爭：日治時期大成火災海上保險株式會社經營始末〉，《臺灣史研究》，23:3，臺北，2016，頁43-84。</li>
+          <li>郭循春，2021，〈近代日本軍隊的「國民」統制機制及其演進〉，《世界歷史》，5，頁64-78。</li>
+          <li>陳兆南，〈台灣的善書宣講初探〉，收於中央研究院民族學研究所編，《本土歷史心理學研究》，臺北：編者，1992，頁1-37。</li>
+          <li>陳昭宏，《日治時期臺灣皇漢醫道復活運動》，臺北：國立政治大學台灣史研究所碩士論文，2017。</li>
+          <li>殖產局農務課，〈本島競馬の沿革竝に之が現況-四 競馬團體竝に之が組織の變遷〉，《臺灣之畜產》，4，臺北，1936，頁13-35。</li>
+          <li>黃贊鈞，〈臺北聖廟沿革〉，收於王見川等編，《民間私藏臺灣宗教資料彙編：民間信仰・民間文化・第一輯（第26冊）》，臺北：博揚文化事業有限公司，2009，頁671-681。</li>
+          <li>楊永彬，〈日本領臺初期日臺官紳詩文唱和〉，收於若林正丈、吳密察主編，《臺灣重層近代化論文集》，臺北：播種者文化有限公司，2000，頁105-181。</li>
+          <li>聞樵，〈漪蘭吟社〉，收於《臺北文物》，臺北：成文出版社有限公司，1983，頁1793-1795。</li>
+          <li>謝明如，〈日治初期臺灣地方教育會之研究〉，《臺灣師大歷史學報》，43，臺北，2010，頁231-272。</li>
+          <li>謝崇耀，〈《崇聖道德報》及其時代意義研究〉，《臺灣文學研究學報》，5，臺北，2007，141-186。</li>
+          <li>謝崇耀，《日治時期臺北州漢詩文化空間之發展與研究》，嘉義：國立中正大學中國文學研究所博士學位論文，2010。</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-serif-tc font-bold text-base text-ink border-b border-[#E2D9C8] pb-1 mb-2">四、英文文獻</h4>
+        <ul class="space-y-1 list-disc list-inside">
+          <li>Devangana, Khokhar. 2015. <em>Gephi Cookbook</em>. Bermingham: Packt Publishing.</li>
+          <li>Jacomy, Mathieu, Venturini, Tommaso, Heymann, Sebastien and Bastian, Mathieu. 2014. "ForceAtlas2, a Continuous Graph Layout Algorithm for Handy Network Visualization Designed for the Gephi Software." <em>PLoS ONE</em> (San Francisco) 9(6): 1-12.</li>
+          <li>Nakajima, Takahiro. 2018. "Civil Spirituality and Confucian Piety Today: The Activities of Confucian Temples in Qufu, Taipei, and Changchun." in Sébastien Billioud, ed., <em>The Varieties of Confucian Experience</em>. 157-162. Leiden: Koninklijke Brill.</li>
+        </ul>
+      </div>
+    `;
+
+    function renderFootnotesList() {
+      const query = document.getElementById('fn-search').value.trim();
+      const container = document.getElementById('footnotes-list');
+      const items = footnotesAll.map((text, idx) => ({ num: idx + 1, text }))
+        .filter(item => !query || String(item.num) === query || item.text.includes(query));
+
+      container.innerHTML = items.map(item => `
+        <div id="fn-item-${item.num}" class="p-2.5 rounded-lg bg-paper/60 border border-[#E2D9C8]/70 flex items-start gap-2.5">
+          <span class="px-2 py-0.5 rounded bg-vermilion/10 text-vermilion font-mono font-bold text-xs shrink-0 mt-0.5">[${item.num}]</span>
+          <span>${item.text}</span>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('fn-search').addEventListener('input', renderFootnotesList);
+
+    // ==========================================
+    // 7. 互動註腳氣泡與分頁控制邏輯
+    // ==========================================
+    let activeFnNum = 1;
+    function bindFootnoteEvents() {
+      document.querySelectorAll('.fn-ref').forEach(el => {
+        el.onclick = () => {
+          const num = parseInt(el.dataset.fn);
+          activeFnNum = num;
+          document.getElementById('fn-pop-title').textContent = `學術註腳 #${num}`;
+          document.getElementById('fn-pop-body').textContent = footnotesAll[num - 1] || '';
+          document.getElementById('fn-popover').classList.remove('hidden');
+        };
+      });
+    }
+
+    document.getElementById('fn-pop-close').onclick = () => document.getElementById('fn-popover').classList.add('hidden');
+    document.getElementById('fn-pop-ok').onclick = () => document.getElementById('fn-popover').classList.add('hidden');
+    document.getElementById('fn-jump-btn').onclick = () => {
+      document.getElementById('fn-popover').classList.add('hidden');
+      // 切換到註腳分頁並捲動
+      document.querySelector('[data-apptab="app-footnotes"]').click();
+      document.getElementById('fn-search').value = '';
+      renderFootnotesList();
+      const target = document.getElementById(`fn-item-${activeFnNum}`);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        target.classList.add('ring-2', 'ring-vermilion', 'bg-vermilion/5');
+        setTimeout(() => target.classList.remove('ring-2', 'ring-vermilion', 'bg-vermilion/5'), 2500);
+      }
+    };
+
+    // SNA Tabs 切換
+    document.querySelectorAll('.sna-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.sna-tab-btn').forEach(b => {
+          b.classList.remove('tab-btn-active');
+          b.classList.add('bg-white', 'text-ink');
+        });
+        btn.classList.remove('bg-white', 'text-ink');
+        btn.classList.add('tab-btn-active');
+        document.querySelectorAll('.sna-tab-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+
+    // 學術附錄 Tabs 切換
+    document.querySelectorAll('.app-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.app-tab-btn').forEach(b => {
+          b.classList.remove('tab-btn-active');
+          b.classList.add('bg-white', 'text-ink');
+        });
+        btn.classList.remove('bg-white', 'text-ink');
+        btn.classList.add('tab-btn-active');
+        document.querySelectorAll('.app-tab-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById(btn.dataset.apptab).classList.remove('hidden');
+      });
+    });
+
+    // 手機選單切換
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+
+    // 初始化渲染
+    window.addEventListener('DOMContentLoaded', () => {
+      renderTimeline(0);
+      renderMembers();
+      renderAttrChart();
+      renderSnaSvg();
+      renderOrgCards();
+      renderFootnotesList();
+      document.getElementById('bib-content').innerHTML = bibliographyHtml;
+      bindFootnoteEvents();
+    });
+  </script>
+</body>
+</html>
